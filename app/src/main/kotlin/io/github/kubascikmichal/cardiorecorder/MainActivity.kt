@@ -77,6 +77,7 @@ class MainActivity : AppCompatActivity() {
             val ecgState by ecg.state.collectAsStateWithLifecycle()
             val recordingsState by recordingsVm.state.collectAsStateWithLifecycle()
             val recording by container.recorder.state.collectAsStateWithLifecycle()
+            val batteries by container.batteryMonitor.batteries.collectAsStateWithLifecycle()
             var markerCount by rememberSaveable { mutableIntStateOf(0) }
             var tab by rememberSaveable { mutableStateOf(Tab.DEVICES) }
             val streams = state.streams.map { it.stream }
@@ -174,6 +175,7 @@ class MainActivity : AppCompatActivity() {
                             onStopImpedance = model::stopImpedance,
                             onSampleRate = model::setSampleRate,
                             modifier = modifier,
+                            batteries = batteries,
                         )
                         Tab.RECORDINGS -> RecordingsTab(recordingsState, recordingsVm, modifier)
                         Tab.ECG -> EcgTab(

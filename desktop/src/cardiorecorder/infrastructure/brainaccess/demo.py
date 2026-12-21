@@ -14,6 +14,9 @@ from cardiorecorder.processing.simulation.ecg import SHOWCASE, EcgSimulator
 NAME = "DEMO EXG8 001"
 CHANNELS = 8
 CHUNK = 25
+BATTERY_START = 85
+BATTERY_DROP_S = 120.0
+"""1 % every two minutes, so that the time left shows after ten minutes."""
 _KOHM = (6.0, 9.0, 12.0, 28.0, 8.0, 65.0, 11.0, 7.0)
 
 
@@ -24,6 +27,8 @@ class DemoManager:
         self._on_chunk: Callable[[list[Any], int], None] = lambda data, size: None
         self._thread: threading.Thread | None = None
         self._stop = threading.Event()
+        self._on_battery: Callable[[Any], None] = lambda info: None
+        self._connected_at = time.monotonic()
         self._forget()
 
     def _forget(self) -> None:
@@ -33,6 +38,7 @@ class DemoManager:
 
     def connect(self, name: str) -> None:
         time.sleep(0.5)
+        self._connected_at = time.monotonic()
 
     def destroy(self) -> None:
         self.stop_stream()
@@ -62,7 +68,9 @@ class DemoManager:
         return sorted(self._enabled).index(channel)
 
     def get_battery_info(self) -> Any:
-        return SimpleNamespace(level=85)
+        used = int((time.monotonic() - self._connected_at) / BATTERY_DROP_S)
+        level = max(1, BATTERY_START - used)
+        return SimpleNamespace(level=level, is_charging=False, is_charger_connected=False)
 
     def get_device_info(self) -> Any:
         return SimpleNamespace(device_model=SimpleNamespace(name="EXG8"))
@@ -73,13 +81,15 @@ class DemoManager:
     def set_callback_chunk(self, callback: Callable[[list[Any], int], None]) -> None:
         self._on_chunk = callback
 
-    def set_callback_battery(self, callback: Callable[[Any], None]) -> None: ...
+    def set_callback_battery(self, callback: Callable[[Any], None]) -> None:
+        self._on_battery = callback
 
     def set_callback_disconnect(self, callback: Callable[[], None]) -> None: ...
 
     def _run(self) -> None:
         simulator, start, sent = EcgSimulator(SHOWCASE, seed=3), time.monotonic(), 0
         channels = sorted(self._enabled)
+        battery = self.get_battery_info().level
         while not self._stop.wait(max(0.0, start + (sent + CHUNK) / self._rate - time.monotonic())):
             numbers = np.arange(sent, sent + CHUNK, dtype=np.uint64)
             sent += CHUNK
@@ -93,6 +103,9 @@ class DemoManager:
                 for c in channels
             ]
             self._on_chunk(data, CHUNK)
+            if (now := self.get_battery_info()).level != battery:
+                battery = now.level
+                self._on_battery(now)
 
 
 def load_demo() -> Sdk:

@@ -68,6 +68,7 @@ class StartRecordingDialog(QDialog):
         )
         buttons = QDialogButtonBox()
         self.start = buttons.addButton(self.tr("Record"), QDialogButtonBox.ButtonRole.AcceptRole)
+        self.start.setObjectName("primary")
         buttons.addButton(self.tr("Cancel"), QDialogButtonBox.ButtonRole.RejectRole)
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)

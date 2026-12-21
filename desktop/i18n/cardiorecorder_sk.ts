@@ -2,6 +2,14 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="sk">
 <context>
+    <name>BatteryAlerts</name>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/battery_alerts.py" line="17"/>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+</context>
+<context>
     <name>ChannelNamesDialog</name>
     <message>
         <location filename="../src/cardiorecorder/presentation/headset_controls.py" line="90"/>
@@ -42,59 +50,54 @@
         <translation>Hľadať znova</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="91"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="92"/>
         <source>A headset connects over Bluetooth when you open or record its signal. It can be connected to one program only: close BrainAccess Board and the tablet app.</source>
         <translation>Headset sa pripojí cez Bluetooth, keď otvoríte alebo nahrávate jeho signál. Môže byť pripojený iba k jednému programu: zatvorte BrainAccess Board aj aplikáciu v tablete.</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="124"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="125"/>
         <source>Searching…</source>
         <translation>Hľadám…</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="128"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="129"/>
         <source>Headsets found: {n}</source>
         <translation>Nájdené headsety: {n}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="130"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="131"/>
         <source>No headsets found. Switch the headset on, make sure that no other program is connected to it, and search again.</source>
         <translation>Nenašli sa žiadne headsety. Zapnite headset, uistite sa, že k nemu nie je pripojený iný program, a hľadajte znova.</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="102"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="103"/>
         <source>Check impedance</source>
         <translation>Skontrolovať impedanciu</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="105"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="106"/>
         <source>Channel names…</source>
         <translation>Názvy kanálov…</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="135"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="136"/>
         <source>Bluetooth can’t be used: {message}</source>
         <translation>Bluetooth sa nedá použiť: {message}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="149"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="150"/>
         <source>Name</source>
         <translation>Názov</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="150"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="151"/>
         <source>Channels</source>
         <translation>Kanály</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="151"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="152"/>
         <source>Rate (Hz)</source>
         <translation>Frekvencia (Hz)</translation>
-    </message>
-    <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="265"/>
-        <source>Battery: {percent} %</source>
-        <translation>Batéria: {percent} %</translation>
     </message>
     <message>
         <location filename="../src/cardiorecorder/presentation/devices.py" line="268"/>
@@ -210,87 +213,87 @@
         <translation>Umiestnenie elektród…</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="296"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="297"/>
         <source>Start</source>
         <translation>Spustiť</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="297"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="298"/>
         <source>Stop</source>
         <translation>Zastaviť</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="346"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="347"/>
         <source>Heart rate (beats/min)</source>
         <translation>Srdcová frekvencia (úderov/min)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="347"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="348"/>
         <source>Findings to review now</source>
         <translation>Aktuálne nálezy na posúdenie</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="362"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="363"/>
         <source>RR intervals over time</source>
         <translation>RR intervaly v čase</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="363"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="364"/>
         <source>Heart rate variability</source>
         <translation>Variabilita srdcovej frekvencie</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="364"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="365"/>
         <source>Poincaré plot (RRₙ vs RRₙ₊₁)</source>
         <translation>Poincarého graf (RRₙ vs RRₙ₊₁)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="415"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="416"/>
         <source>No headset found: switch it on and search in Devices.</source>
         <translation>Nenašiel sa žiadny headset: zapnite ho a hľadajte v Zariadeniach.</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="455"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="456"/>
         <source>Leads</source>
         <translation>Zvody</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="456"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="457"/>
         <source>Measurements</source>
         <translation>Merania</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="457"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="458"/>
         <source>Rhythm and HRV</source>
         <translation>Rytmus a HRV</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="458"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="459"/>
         <source>Findings ({n})</source>
         <translation>Nálezy ({n})</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="465"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="466"/>
         <source>Beats</source>
         <translation>Údery</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="474"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="475"/>
         <source>Waiting for data…</source>
         <translation>Čakám na dáta…</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="477"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="478"/>
         <source>Last minute</source>
         <translation>Posledná minúta</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="477"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="478"/>
         <source>Since start</source>
         <translation>Od začiatku</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="487"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="488"/>
         <source>RR irregularity (last {n}): nRMSSD {rmssd} · entropy {entropy} · turning points {points} (random: {low}–{high})</source>
         <translation>Nepravidelnosť RR (posledných {n}): nRMSSD {rmssd} · entropia {entropy} · body obratu {points} (náhodné: {low}–{high})</translation>
     </message>
@@ -460,86 +463,86 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="47"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="46"/>
         <source>Informative only. This software is not a medical device and must not be used for diagnosis or treatment decisions.</source>
         <translation>Len informatívne. Tento softvér nie je zdravotnícka pomôcka a nesmie sa používať na diagnostiku ani na rozhodovanie o liečbe.</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="52"/>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="141"/>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="144"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="51"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="143"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="146"/>
         <source>Settings</source>
         <translation>Nastavenia</translation>
     </message>
     <message>
         <location filename="../src/cardiorecorder/presentation/main_window.py" line="73"/>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="150"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="152"/>
         <source>Licences</source>
         <translation>Licencie</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="95"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="97"/>
         <source>Devices</source>
         <translation>Zariadenia</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="96"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="98"/>
         <source>ECG</source>
         <translation>EKG</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="97"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="99"/>
         <source>Recordings</source>
         <translation>Nahrávky</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="108"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="110"/>
         <source>Engine: starting…</source>
         <translation>Jadro: spúšťa sa…</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="109"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="111"/>
         <source>Engine: running (PID {pid})</source>
         <translation>Jadro: beží (PID {pid})</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="110"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="112"/>
         <source>Engine: not responding</source>
         <translation>Jadro: neodpovedá</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="112"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="114"/>
         <source>Engine: stopped. Restart the app; a recording is kept up to this moment.</source>
         <translation>Jadro: zastavené. Reštartujte aplikáciu; nahrávka je zachovaná do tohto okamihu.</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="117"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="119"/>
         <source>Settings could not be saved: {message}</source>
         <translation>Nastavenia sa nepodarilo uložiť: {message}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="128"/>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="142"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="130"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="144"/>
         <source>Close</source>
         <translation>Zavrieť</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="160"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="162"/>
         <source>Recording is running</source>
         <translation>Prebieha nahrávanie</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="161"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="163"/>
         <source>Finish the recording and close the app?</source>
         <translation>Ukončiť nahrávanie a zavrieť aplikáciu?</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="162"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="164"/>
         <source>Finish and close</source>
         <translation>Ukončiť a zavrieť</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="163"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="165"/>
         <source>Keep recording</source>
         <translation>Pokračovať v nahrávaní</translation>
     </message>
@@ -645,47 +648,47 @@
 <context>
     <name>RecordingControls</name>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="89"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="90"/>
         <source>Record…</source>
         <translation>Nahrávať…</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="91"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="92"/>
         <source>Marker</source>
         <translation>Značka</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="92"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="93"/>
         <source>Stop recording</source>
         <translation>Zastaviť nahrávanie</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="96"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="97"/>
         <source>Marker text (optional)</source>
         <translation>Text značky (nepovinný)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="128"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="129"/>
         <source>Recording stopped: {message}</source>
         <translation>Nahrávanie sa zastavilo: {message}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="134"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="135"/>
         <source>nothing to record yet: open a live view</source>
         <translation>zatiaľ nie je čo nahrávať: otvorte živé zobrazenie</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="137"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="138"/>
         <source>no data from: {names}</source>
         <translation>žiadne dáta z: {names}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="139"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="140"/>
         <source>headsets: {n}</source>
         <translation>headsety: {n}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="140"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="141"/>
         <source>markers: {n}</source>
         <translation>značky: {n}</translation>
     </message>
@@ -900,7 +903,7 @@
         <translation>Nahrávať</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="71"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="72"/>
         <source>Cancel</source>
         <translation>Zrušiť</translation>
     </message>
@@ -908,207 +911,253 @@
 <context>
     <name>Texts</name>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="16"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="17"/>
         <source>CardioRecorder is already running on this computer.</source>
         <translation>CardioRecorder už na tomto počítači beží.</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="20"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="21"/>
         <source>Error: {message}</source>
         <translation>Chyba: {message}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="26"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="27"/>
         <source>Signal stopped: {message}</source>
         <translation>Signál sa zastavil: {message}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="28"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="29"/>
         <source>Connecting…</source>
         <translation>Pripájam sa…</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="30"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="31"/>
         <source>No data is arriving: check that the headset is on and streaming.</source>
         <translation>Neprichádzajú žiadne dáta: skontrolujte, či je headset zapnutý a vysiela.</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="40"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="39"/>
+        <source>less than 5 min</source>
+        <translation>menej ako 5 min</translation>
+    </message>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="41"/>
+        <source>about {m} min</source>
+        <translation>približne {m} min</translation>
+    </message>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="43"/>
+        <source>about {h} h {m} min</source>
+        <translation>približne {h} h {m} min</translation>
+    </message>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="44"/>
+        <source>about {h} h</source>
+        <translation>približne {h} h</translation>
+    </message>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="49"/>
+        <source>Battery: {percent} %</source>
+        <translation>Batéria: {percent} %</translation>
+    </message>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="51"/>
+        <source>charging</source>
+        <translation>nabíja sa</translation>
+    </message>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="53"/>
+        <source>measuring time left…</source>
+        <translation>meria sa, na ako dlho vydrží…</translation>
+    </message>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="55"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="63"/>
+        <source>{time} left</source>
+        <translation>zostáva {time}</translation>
+    </message>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="60"/>
+        <source>{name}: battery {percent} %</source>
+        <translation>{name}: batéria {percent} %</translation>
+    </message>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="71"/>
         <source>good</source>
         <translation>dobrá</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="41"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="72"/>
         <source>usable</source>
         <translation>použiteľná</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="42"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="73"/>
         <source>poor: press the electrode or add gel</source>
         <translation>zlá: pritlačte elektródu alebo pridajte gél</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="43"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="74"/>
         <source>no contact</source>
         <translation>bez kontaktu</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="51"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="82"/>
         <source>Starting…</source>
         <translation>Spúšťa sa…</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="52"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="83"/>
         <source>Signal OK</source>
         <translation>Signál v poriadku</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="53"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="84"/>
         <source>No signal: check the electrodes</source>
         <translation>Žiadny signál: skontrolujte elektródy</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="55"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="86"/>
         <source>Noisy signal: keep still, check the electrodes</source>
         <translation>Rušený signál: nehýbte sa, skontrolujte elektródy</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="59"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="90"/>
         <source>No heartbeat detected: check the electrodes and the lead</source>
         <translation>Nezistený tep: skontrolujte elektródy a zvod</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="67"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="98"/>
         <source>usual</source>
         <translation>bežné</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="68"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="99"/>
         <source>premature</source>
         <translation>predčasné</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="69"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="100"/>
         <source>wide / different</source>
         <translation>široké / iné</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="70"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="101"/>
         <source>not classified</source>
         <translation>nezaradené</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="88"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="119"/>
         <source>Poor signal in {leads}</source>
         <translation>Zlý signál vo zvodoch {leads}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="90"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="121"/>
         <source>Lead I upside down (negative P and QRS): check the arm electrodes (LA and RA swapped?)</source>
         <translation>Zvod I obrátený (negatívne P aj QRS): skontrolujte elektródy na rukách (zamenené LA a RA?)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="97"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="128"/>
         <source>Fast heart rate, up to {value} bpm (limit {limit})</source>
         <translation>Rýchla srdcová frekvencia, až {value}/min (limit {limit})</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="102"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="133"/>
         <source>Slow heart rate, down to {value} bpm (limit {limit})</source>
         <translation>Pomalá srdcová frekvencia, až {value}/min (limit {limit})</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="107"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="138"/>
         <source>Pause between beats, longest {value} s (limit {limit} s)</source>
         <translation>Pauza medzi údermi, najdlhšia {value} s (limit {limit} s)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="113"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="144"/>
         <source>Irregular RR intervals without a pattern, as seen in atrial fibrillation or frequent premature beats: review the trace</source>
         <translation>Nepravidelné RR intervaly bez vzoru, ako pri fibrilácii predsiení alebo častých predčasných úderoch: posúďte záznam</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="119"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="150"/>
         <source>No clear P wave in the median beat</source>
         <translation>V mediánovom údere chýba zreteľná vlna P</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="121"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="152"/>
         <source>Premature beats with the usual shape</source>
         <translation>Predčasné údery bežného tvaru</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="123"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="154"/>
         <source>Beats with a wide or different shape</source>
         <translation>Údery so širokým alebo iným tvarom</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="125"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="156"/>
         <source>Run of {value} wide beats in a row</source>
         <translation>Séria {value} širokých úderov za sebou</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="128"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="159"/>
         <source>Premature or wide beats: {value} % of beats in a minute (limit {limit} %)</source>
         <translation>Predčasné alebo široké údery: {value} % úderov za minútu (limit {limit} %)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="136"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="167"/>
         <source>PR interval {value} ms (above {limit})</source>
         <translation>PR interval {value} ms (nad {limit})</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="140"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="171"/>
         <source>PR interval {value} ms (below {limit})</source>
         <translation>PR interval {value} ms (pod {limit})</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="144"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="175"/>
         <source>QRS duration {value} ms ({limit} or more)</source>
         <translation>Trvanie QRS {value} ms ({limit} a viac)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="148"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="179"/>
         <source>QTc (Bazett) {value} ms (above {limit})</source>
         <translation>QTc (Bazett) {value} ms (nad {limit})</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="152"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="183"/>
         <source>QTc (Bazett) {value} ms (below {limit})</source>
         <translation>QTc (Bazett) {value} ms (pod {limit})</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="156"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="187"/>
         <source>QRS axis {value}° (left of {limit}°)</source>
         <translation>Os QRS {value}° (vľavo od {limit}°)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="160"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="191"/>
         <source>QRS axis {value}° (right of {limit}°)</source>
         <translation>Os QRS {value}° (vpravo od {limit}°)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="163"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="194"/>
         <source>QRS axis {value}° (between −90° and ±180°)</source>
         <translation>Os QRS {value}° (medzi −90° a ±180°)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="166"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="197"/>
         <source>ST elevation up to {value} mV in {leads}</source>
         <translation>Elevácia ST až {value} mV v {leads}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="170"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="201"/>
         <source>ST depression down to {value} mV in {leads}</source>
         <translation>Depresia ST až {value} mV v {leads}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="174"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="205"/>
         <source>Low QRS voltage in the limb leads, largest {value} mV (below {limit})</source>
         <translation>Nízka voltáž QRS v končatinových zvodoch, najviac {value} mV (pod {limit})</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="184"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="215"/>
         <source>High QRS voltage: Sokolow–Lyon {value} mV ({limit} or more)</source>
         <translation>Vysoká voltáž QRS: Sokolow–Lyon {value} mV ({limit} a viac)</translation>
     </message>

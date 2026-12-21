@@ -11,6 +11,8 @@ import io.github.kubascikmichal.cardiorecorder.core.recording.Recorder
 import io.github.kubascikmichal.cardiorecorder.core.recording.StreamDescription
 import io.github.kubascikmichal.cardiorecorder.core.recording.XdfChannel
 import io.github.kubascikmichal.cardiorecorder.core.recording.XdfStreamInfo
+import io.github.kubascikmichal.cardiorecorder.core.application.HeadsetBatteries
+import io.github.kubascikmichal.cardiorecorder.infrastructure.BatteryMonitor
 import io.github.kubascikmichal.cardiorecorder.infrastructure.BrainAccessSdkSource
 import io.github.kubascikmichal.cardiorecorder.infrastructure.Demo
 import io.github.kubascikmichal.cardiorecorder.infrastructure.EcgSetupStore
@@ -53,6 +55,9 @@ class AppContainer(context: Context) {
 
     private val brainAccess = BrainAccessSdkSource(context)
 
+    /** Battery of the connected headsets, measured in the background as long as the app runs. */
+    val batteryMonitor = BatteryMonitor(context, appScope)
+
     /** Every stream opened through these sources is also recorded while a recording runs. */
     var sources: List<StreamSource> = listOf(RecordingSource(brainAccess, recorder))
         private set
@@ -62,6 +67,7 @@ class AppContainer(context: Context) {
         private set
 
     init {
+        batteryMonitor.watch(brainAccess as? HeadsetBatteries)
         // Recordings cut by a crash or a killed app: rebuild their summary, mark them interrupted.
         appScope.launch(Dispatchers.IO) { recorder.recoverInterrupted() }
         appScope.launch(Dispatchers.IO) {
@@ -74,6 +80,7 @@ class AppContainer(context: Context) {
     fun useDemo(): Boolean {
         val demo = Demo.source() ?: return false
         sources = listOf(RecordingSource(demo, recorder))
+        batteryMonitor.watch(demo as? HeadsetBatteries)
         deviceControl = null
         return true
     }

@@ -10,7 +10,7 @@ import msgpack
 import numpy as np
 
 from cardiorecorder.application import messages
-from cardiorecorder.domain import engine, recording, streams
+from cardiorecorder.domain import battery, engine, recording, streams
 from cardiorecorder.processing.ecg import (
     findings,
     hrv,
@@ -22,6 +22,7 @@ from cardiorecorder.processing.ecg import (
 
 _MODULES: tuple[ModuleType, ...] = (
     messages,
+    battery,
     engine,
     recording,
     streams,

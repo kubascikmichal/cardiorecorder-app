@@ -3,6 +3,7 @@
 from PySide6.QtCore import QCoreApplication
 
 from cardiorecorder.application.messages import LinkState
+from cardiorecorder.domain.battery import Battery
 from cardiorecorder.presentation.theme import colors
 from cardiorecorder.presentation.widgets import number
 from cardiorecorder.processing.ecg.findings import EcgLimits, Finding, FindingKind
@@ -31,6 +32,36 @@ def link(state: LinkState | None, message: str) -> str:
             "Texts", "No data is arriving: check that the headset is on and streaming."
         )
     return ""
+
+
+def _duration(minutes: int) -> str:
+    if minutes < 5:
+        return translate("Texts", "less than 5 min")
+    if minutes < 60:
+        return translate("Texts", "about {m} min").format(m=minutes)
+    if minutes % 60:
+        return translate("Texts", "about {h} h {m} min").format(h=minutes // 60, m=minutes % 60)
+    return translate("Texts", "about {h} h").format(h=minutes // 60)
+
+
+def battery(b: Battery) -> str:
+    """Rich text: charge and how long it will last."""
+    text = translate("Texts", "Battery: {percent} %").format(percent=b.percent)
+    if b.charging:
+        return text + " · " + translate("Texts", "charging")
+    if b.minutes_left is None:
+        text += " · " + translate("Texts", "measuring time left…")
+    else:
+        text += " · " + translate("Texts", "{time} left").format(time=_duration(b.minutes_left))
+    return f'<span style="color:{colors().warning}">⚠ {text}</span>' if b.alert else text
+
+
+def battery_low(name: str, b: Battery) -> str:
+    text = translate("Texts", "{name}: battery {percent} %").format(name=name, percent=b.percent)
+    if b.minutes_left is None:
+        return text
+    left = translate("Texts", "{time} left").format(time=_duration(b.minutes_left))
+    return f"{text}, {left}"
 
 
 def impedance(level: ImpedanceLevel) -> tuple[str, str]:

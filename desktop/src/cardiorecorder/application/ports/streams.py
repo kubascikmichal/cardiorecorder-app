@@ -2,6 +2,7 @@
 
 from typing import Protocol
 
+from cardiorecorder.domain.battery import Battery
 from cardiorecorder.domain.streams import DiscoveredStream, SampleChunk
 
 
@@ -51,6 +52,10 @@ class Headsets(Protocol):
         """Measures the electrodes instead of the signal: the samples are in kΩ."""
         ...
 
-    def battery(self, stream: DiscoveredStream) -> int | None:
-        """Charge in percent; None when unknown."""
+    def battery(self, stream: DiscoveredStream) -> Battery | None:
+        """None when unknown."""
+        ...
+
+    def batteries(self) -> dict[str, Battery]:
+        """All connected headsets by name."""
         ...

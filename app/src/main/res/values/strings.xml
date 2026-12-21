@@ -198,4 +198,17 @@
     <string name="guide_ecg1_place">One lead: “−” just below the right collarbone, “+” on the left lower ribs (like lead II: large, upright R waves). Below the left collarbone instead gives a lead-I-like trace with smaller waves.</string>
     <string name="guide_ecg1_ref">Headset REF and bias also on the body, on the right lower ribs, a few cm apart (they are not part of the lead but needed for a clean signal).</string>
     <string name="guide_ecg1_channels">In the ECG tab, choose “One lead” and pick the channels of the + and − electrodes. With only “+” connected, choose “reference electrode” for −: the lead is then + against REF.</string>
+
+    <!-- Headset battery -->
+    <string name="battery_channel">Headset battery</string>
+    <string name="battery_low_title">Headset battery running low</string>
+    <string name="battery_low_text">%1$s: battery %2$d %%</string>
+    <string name="battery_percent">Battery: %1$d %%</string>
+    <string name="battery_charging">charging</string>
+    <string name="battery_measuring">measuring time left…</string>
+    <string name="battery_left">%1$s left</string>
+    <string name="battery_less_5">less than 5 min</string>
+    <string name="battery_min">about %1$d min</string>
+    <string name="battery_h_min">about %1$d h %2$d min</string>
+    <string name="battery_h">about %1$d h</string>
 </resources>

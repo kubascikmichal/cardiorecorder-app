@@ -10,6 +10,7 @@ from enum import Enum
 import numpy as np
 from numpy.typing import NDArray
 
+from cardiorecorder.domain.battery import Battery
 from cardiorecorder.domain.engine import Heartbeat
 from cardiorecorder.domain.recording import SessionInfo
 from cardiorecorder.domain.streams import DiscoveredStream
@@ -127,8 +128,15 @@ class SignalStatus:
     stream: DiscoveredStream | None = None
     link: LinkState = LinkState.CONNECTING
     error: str = ""
-    battery: int | None = None
-    """Charge of a Bluetooth headset (%)."""
+    battery: Battery | None = None
+    """Of a Bluetooth headset."""
+
+
+@dataclass(frozen=True, slots=True)
+class BatteryStatus:
+    """All connected Bluetooth headsets by name, whatever they are used for."""
+
+    headsets: tuple[tuple[str, Battery], ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -209,6 +217,7 @@ Event = (
     | SearchResult
     | SignalData
     | SignalStatus
+    | BatteryStatus
     | ImpedanceStatus
     | RecordingStatus
     | RecordingFinished

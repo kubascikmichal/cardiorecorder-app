@@ -13,8 +13,9 @@ from cardiorecorder.infrastructure.brainaccess.sdk import load_sdk
 from cardiorecorder.infrastructure.brainaccess.source import BrainAccessSource
 from cardiorecorder.infrastructure.bus.channel import EngineChannel
 from cardiorecorder.infrastructure.engine_process import TOKEN_ENV
+from cardiorecorder.infrastructure.storage.battery_json import JsonBatteryCurves
 from cardiorecorder.infrastructure.storage.examples import ensure_examples
-from cardiorecorder.infrastructure.storage.paths import examples_dir, recordings_dir
+from cardiorecorder.infrastructure.storage.paths import data_dir, examples_dir, recordings_dir
 from cardiorecorder.infrastructure.storage.recorder import XdfRecorder, recover_interrupted
 
 TICK_S = 0.02
@@ -46,7 +47,11 @@ def run(endpoint: str, demo: bool) -> int:
     stop = threading.Event()
     threading.Thread(target=_wait_for_parent_exit, args=(stop,), daemon=True).start()
     channel = EngineChannel(endpoint, os.environ.get(TOKEN_ENV, ""), __version__)
-    source = BrainAccessSource(time.monotonic, load_demo if demo else load_sdk)
+    source = BrainAccessSource(
+        time.monotonic,
+        load_demo if demo else load_sdk,
+        JsonBatteryCurves(data_dir() / "battery.json"),
+    )
     channel.heartbeat(source.clock())
     recover_interrupted(recordings_dir())
     examples: _Examples | None = _Examples()

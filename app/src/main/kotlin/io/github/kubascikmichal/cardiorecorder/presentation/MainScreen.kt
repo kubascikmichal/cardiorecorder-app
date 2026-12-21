@@ -47,12 +47,15 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.kubascikmichal.cardiorecorder.R
+import io.github.kubascikmichal.cardiorecorder.core.battery.Battery
+import io.github.kubascikmichal.cardiorecorder.infrastructure.batteryText
 import io.github.kubascikmichal.cardiorecorder.core.application.Availability
 import io.github.kubascikmichal.cardiorecorder.core.application.Availability.Reason
 import io.github.kubascikmichal.cardiorecorder.core.domain.DiscoveredStream
@@ -142,6 +145,7 @@ fun DevicesTab(
     onStopImpedance: () -> Unit,
     onSampleRate: (FoundStream, Int) -> Unit,
     modifier: Modifier,
+    batteries: Map<String, Battery> = emptyMap(),
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         SourcesCard(state.sources, onGrantBluetooth)
@@ -152,12 +156,12 @@ fun DevicesTab(
             if (maxWidth >= TWO_PANE_MIN_WIDTH) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     streams(Modifier.weight(1.2f).fillMaxSize())
-                    PreviewCard(state, Modifier.weight(1f).fillMaxSize())
+                    PreviewCard(state, batteries, Modifier.weight(1f).fillMaxSize())
                 }
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     streams(Modifier.weight(1f).fillMaxWidth())
-                    PreviewCard(state, Modifier.weight(1f).fillMaxWidth())
+                    PreviewCard(state, batteries, Modifier.weight(1f).fillMaxWidth())
                 }
             }
         }
@@ -315,7 +319,7 @@ private fun ImpedanceDialog(imp: ImpedanceUi, onClose: () -> Unit) {
 }
 
 @Composable
-private fun PreviewCard(state: MainUiState, modifier: Modifier) {
+private fun PreviewCard(state: MainUiState, batteries: Map<String, Battery>, modifier: Modifier) {
     Card(modifier) {
         Column(Modifier.padding(12.dp).fillMaxSize()) {
             val preview = state.preview
@@ -329,6 +333,9 @@ private fun PreviewCard(state: MainUiState, modifier: Modifier) {
                 stringResource(R.string.live_signal, preview.stream.name),
                 style = MaterialTheme.typography.titleMedium,
             )
+            batteries[preview.stream.sourceId]?.let {
+                Text(batteryText(LocalContext.current, it), modifier = Modifier.testTag("battery"))
+            }
             state.previewError?.let {
                 Text(
                     stringResource(R.string.signal_stopped, it),

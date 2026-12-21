@@ -18,11 +18,13 @@ from brainaccess.core.impedance_measurement_mode import ImpedanceMeasurementMode
 from cardiorecorder.application import messages as m
 from cardiorecorder.application.engine import EngineService
 from cardiorecorder.application.settings import Settings
+from cardiorecorder.domain.battery import Battery
 from cardiorecorder.domain.streams import SampleChunk
 from cardiorecorder.infrastructure.brainaccess import source as ble
 from cardiorecorder.infrastructure.brainaccess.sample_clock import SampleClock
 from cardiorecorder.infrastructure.brainaccess.sdk import Sdk
 from cardiorecorder.infrastructure.brainaccess.source import BrainAccessSource
+from cardiorecorder.infrastructure.storage.battery_json import JsonBatteryCurves
 from cardiorecorder.infrastructure.storage.library import FileLibrary
 from cardiorecorder.infrastructure.storage.recorder import XdfRecorder
 
@@ -86,7 +88,7 @@ class FakeManager:
         return sorted(self.enabled).index(channel)
 
     def get_battery_info(self) -> Any:
-        return SimpleNamespace(level=80)
+        return self._world.battery()
 
     def get_device_info(self) -> Any:
         return SimpleNamespace(device_model=SimpleNamespace(name="EXG8"))
@@ -98,7 +100,7 @@ class FakeManager:
         self._on_chunk = callback
 
     def set_callback_battery(self, callback: Callable[[Any], None]) -> None:
-        pass
+        self.on_battery = callback
 
     def set_callback_disconnect(self, callback: Callable[[], None]) -> None:
         self._on_disconnect = callback
@@ -136,6 +138,9 @@ class World:
         self.connected: FakeManager | None = None
         self.attempts = 0
         self.starts: list[tuple[int, ImpedanceMeasurementMode]] = []
+
+    def battery(self, level: int = 80, charging: bool = False) -> Any:
+        return SimpleNamespace(level=level, is_charging=charging, is_charger_connected=charging)
 
     def scan(self) -> list[Any]:
         return [SimpleNamespace(name=NAME)] if self.on and self.connected is None else []
@@ -214,7 +219,7 @@ def test_live_view_and_recording_share_one_connection(
     assert list(recorded[0].data[0]) == [250.0 + i for i in range(8)]  # sample 25, 8 channels
     assert raw.clock_offsets()[0][1] == 0.0
     assert live.clock_offsets() == []
-    assert source.battery(s) == 80
+    assert source.battery(s) == Battery(80)
     # A connected headset does not advertise, but must stay listed.
     assert [x.name for x in source.discover(1.0)] == [NAME]
     live.close()
@@ -223,6 +228,44 @@ def test_live_view_and_recording_share_one_connection(
     raw.close()
     until(lambda: headset.destroyed)
     assert world.connected is None
+
+
+def test_battery_is_measured_across_a_short_break(
+    world: World, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setattr(ble, "LINGER_S", 0.05)
+    now = [0.0]
+    curves = JsonBatteryCurves(tmp_path / "battery.json")
+    source = BrainAccessSource(
+        lambda: now[0], lambda: Sdk(world.scan, lambda: FakeManager(world)), curves
+    )
+    (s,) = source.discover(1.0)
+
+    def connect() -> tuple[Any, FakeManager]:
+        inlet = source.open(s)
+        return inlet, world.streaming()
+
+    inlet, headset = connect()
+    for level in range(79, 69, -1):
+        now[0] += 300.0
+        headset.on_battery(world.battery(level))
+    assert source.battery(s) == Battery(70, False, 330)
+    inlet.close()
+    until(lambda: headset.destroyed)
+    assert source.battery(s) is None
+    now[0] += 10.0
+    monkeypatch.setattr(
+        world,
+        "battery",
+        lambda: SimpleNamespace(level=70, is_charging=False, is_charger_connected=False),
+    )
+    inlet, headset = connect()
+    assert source.battery(s) == Battery(70, False, 330)
+    headset.on_battery(SimpleNamespace(level=70, is_charging=True, is_charger_connected=True))
+    assert source.batteries() == {NAME: Battery(70, True)}
+    assert JsonBatteryCurves(tmp_path / "battery.json").load(NAME)[75] == 300.0
+    inlet.close()
+    source.close()
 
 
 def test_lost_samples_leave_a_gap_in_the_time_stamps(
@@ -350,7 +393,7 @@ def test_a_headset_is_recorded_like_any_stream(
     engine.handle(m.ShowSignal(settings.use(s)))
     world.streaming().send(25)
     until(lambda: status(m.SignalData) is not None)
-    assert status(m.SignalStatus).battery == 80
+    assert status(m.SignalStatus).battery == Battery(80)
 
     engine.handle(m.ShowImpedance(s))
     until(lambda: bool(world.starts) and world.starts[-1][1] is ImpedanceMeasurementMode.HZ_7_8)

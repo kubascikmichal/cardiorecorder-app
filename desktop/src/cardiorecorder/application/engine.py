@@ -14,6 +14,7 @@ import numpy as np
 
 from cardiorecorder.application.messages import (
     AddMarker,
+    BatteryStatus,
     Command,
     EcgStatus,
     EcgTrace,
@@ -37,6 +38,7 @@ from cardiorecorder.application.messages import (
 )
 from cardiorecorder.application.ports.storage import Recorder
 from cardiorecorder.application.ports.streams import Headsets, OpenStream, StreamSource
+from cardiorecorder.domain.battery import Battery
 from cardiorecorder.domain.recording import ChannelInfo, StreamInfo
 from cardiorecorder.domain.streams import DiscoveredStream, SampleChunk
 from cardiorecorder.processing.ecg.leads import SingleLead
@@ -384,7 +386,11 @@ class _Recording:
                 bytes=self._recorder.bytes_written,
                 markers=state.markers,
                 streams=tuple(
-                    RecordedStreamStatus(r.use.stream.name, r.samples, r.link.state)
+                    RecordedStreamStatus(
+                        r.use.stream.name,
+                        r.samples,
+                        r.link.state,
+                    )
                     for r in state.streams
                 ),
             )
@@ -422,6 +428,7 @@ class EngineService:
         self._signal = _Signal(self._live, emit, headsets)
         self._impedance = _Impedance(headsets, source.clock, emit)
         self._ecg = _Ecg(self._live, emit, marker)
+        self._batteries: dict[str, Battery] = {}
         self._searcher = ThreadPoolExecutor(1, "discovery")
         self._search: Future[list[DiscoveredStream]] | None = None
 
@@ -457,6 +464,12 @@ class EngineService:
         self._signal.tick()
         self._impedance.tick()
         self._ecg.tick(now)
+        if (
+            self._headsets is not None
+            and (now_known := self._headsets.batteries()) != self._batteries
+        ):
+            self._batteries = now_known
+            self._emit(BatteryStatus(tuple(now_known.items())))
         if self._search is not None and self._search.done():
             failure = self._search.exception()
             if failure is None:
@@ -465,6 +478,12 @@ class EngineService:
             else:
                 self._emit(SearchResult((), str(failure) or type(failure).__name__))
             self._search = None
+
+    def _report_batteries(self) -> None:
+        batteries = self._headsets.batteries() if self._headsets is not None else {}
+        if batteries != self._batteries:
+            self._batteries = batteries
+            self._emit(BatteryStatus(tuple(batteries.items())))
 
     def close(self) -> None:
         """Finishes a running recording and lets go of all streams."""

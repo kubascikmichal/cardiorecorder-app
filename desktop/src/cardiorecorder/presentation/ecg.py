@@ -293,6 +293,7 @@ class EcgTab(TranslatedWidget):
         self.text(guide.setText, lambda: self.tr("Electrode placement…"))
         guide.clicked.connect(lambda: EcgGuide(self.twelve.isChecked(), self).exec())
         self.start, self.stop = QPushButton(), QPushButton()
+        self.start.setObjectName("primary")
         self.text(self.start.setText, lambda: self.tr("Start"))
         self.text(self.stop.setText, lambda: self.tr("Stop"))
         self.start.clicked.connect(self._on_start)
@@ -340,7 +341,7 @@ class EcgTab(TranslatedWidget):
         self._pages.addWidget(scrolled(self._findings))
         left = QVBoxLayout()
         left.addLayout(view_row)
-        left.addWidget(self._pages, 1)
+        left.addWidget(card(self._pages, stretch=0), 1)
 
         rate_title, now_title = label(title=True), label(title=True)
         self.text(rate_title.setText, lambda: self.tr("Heart rate (beats/min)"))

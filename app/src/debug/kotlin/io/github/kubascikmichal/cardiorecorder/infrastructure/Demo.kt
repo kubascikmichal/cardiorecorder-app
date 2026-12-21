@@ -1,13 +1,16 @@
 package io.github.kubascikmichal.cardiorecorder.infrastructure
 
 import io.github.kubascikmichal.cardiorecorder.core.application.Availability
+import io.github.kubascikmichal.cardiorecorder.core.application.HeadsetBatteries
 import io.github.kubascikmichal.cardiorecorder.core.application.StreamSource
+import io.github.kubascikmichal.cardiorecorder.core.battery.BatteryReport
 import io.github.kubascikmichal.cardiorecorder.core.domain.DiscoveredStream
 import io.github.kubascikmichal.cardiorecorder.core.domain.SampleChunk
 import io.github.kubascikmichal.cardiorecorder.core.ecg.EcgSimulator
 import io.github.kubascikmichal.cardiorecorder.core.simulation.SingleLeadEcgSimulator
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.flow
 
 /**
@@ -23,9 +26,14 @@ object Demo {
  * Synthetic headsets running in real time (seconds from the first stream opened): a 2-electrode ECG ([SingleLeadEcgSimulator]) and a
  * 12-lead ECG from a MINI ([EcgSimulator.SHOWCASE] in a loop).
  */
-private class DemoSource : StreamSource {
+private class DemoSource : StreamSource, HeadsetBatteries {
     override val id = "demo"
     override fun availability() = Availability.Ready
+
+    /** Each headset starts at 85 % and drops 1 % every two minutes, so the time left shows after ten. */
+    private val reports = MutableSharedFlow<BatteryReport>(extraBufferCapacity = 64)
+
+    override fun batteryReports(): Flow<BatteryReport> = reports
 
     private val ecg = DiscoveredStream("DEMO ECG (synthetic)", ECG_ID, "debug demo", SingleLeadEcgSimulator.CHANNELS, "µV", 250.0)
     private val ecg12 = DiscoveredStream(
@@ -47,6 +55,8 @@ private class DemoSource : StreamSource {
                 ECG12_ID -> EcgSimulator(EcgSimulator.SHOWCASE, seed, loop = true)::sample
                 else -> SingleLeadEcgSimulator(seed)::sample
             }
+            val connectedNs = System.nanoTime()
+            var battery = 0
             var sent = 0L
             while (true) {
                 delay(50)
@@ -60,8 +70,14 @@ private class DemoSource : StreamSource {
                 for (s in 0 until m) generate((sent + s) / fs, data, s * n)
                 sent += m
                 emit(SampleChunk(stream.sourceId, n, ts, data))
+                val level = (85 - ((System.nanoTime() - connectedNs) / 120e9).toInt()).coerceAtLeast(1)
+                if (level != battery) {
+                    battery = level
+                    reports.tryEmit(BatteryReport(stream.sourceId, level))
+                }
             }
         } finally {
+            reports.tryEmit(BatteryReport(stream.sourceId, null))
             synchronized(this@DemoSource) { open-- }
         }
     }

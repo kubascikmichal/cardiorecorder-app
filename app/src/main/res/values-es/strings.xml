@@ -199,4 +199,17 @@
     <string name="guide_ecg1_place">Una derivación: «−» justo bajo la clavícula derecha, «+» sobre las costillas inferiores izquierdas (como la derivación II: ondas R grandes y positivas). Bajo la clavícula izquierda en su lugar da un trazado como la derivación I, con ondas menores.</string>
     <string name="guide_ecg1_ref">REF y bias del casco también sobre el cuerpo, en las costillas inferiores derechas, a unos cm (no forman parte de la derivación pero son necesarios para una señal limpia).</string>
     <string name="guide_ecg1_channels">En la pestaña ECG elija «Una derivación» y los canales de los electrodos + y −. Si solo está conectado «+», elija «electrodo de referencia» para −: la derivación es entonces + frente a REF.</string>
+
+    <!-- Headset battery -->
+    <string name="battery_channel">Batería del casco</string>
+    <string name="battery_low_title">La batería del casco se está agotando</string>
+    <string name="battery_low_text">%1$s: batería %2$d %%</string>
+    <string name="battery_percent">Batería: %1$d %%</string>
+    <string name="battery_charging">cargando</string>
+    <string name="battery_measuring">midiendo cuánto durará…</string>
+    <string name="battery_left">quedan %1$s</string>
+    <string name="battery_less_5">menos de 5 min</string>
+    <string name="battery_min">aprox. %1$d min</string>
+    <string name="battery_h_min">aprox. %1$d h %2$d min</string>
+    <string name="battery_h">aprox. %1$d h</string>
 </resources>

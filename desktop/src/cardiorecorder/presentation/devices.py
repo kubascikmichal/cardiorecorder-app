@@ -74,6 +74,7 @@ class DevicesTab(TranslatedWidget):
         row.addWidget(self._search)
         row.addWidget(self._found, 1)
         self.table = QTableWidget(0, 3)
+        self.table.setShowGrid(False)
         self.table.verticalHeader().hide()
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
@@ -262,8 +263,7 @@ class DevicesTab(TranslatedWidget):
     def _show_status(self) -> None:
         self._enable_setup()
         battery = self._status.battery
-        text = self.tr("Battery: {percent} %")
-        set_visible_text(self._battery, "" if battery is None else text.format(percent=battery))
+        set_visible_text(self._battery, "" if battery is None else texts.battery(battery))
         if self._shown is None:
             self._signal_title.setText(self.tr("Click a headset to see its signal."))
             set_visible_text(self._signal_error, "")

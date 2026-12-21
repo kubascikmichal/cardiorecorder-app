@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from cardiorecorder.presentation.battery_alerts import BatteryAlerts
 from cardiorecorder.presentation.devices import DevicesTab
 from cardiorecorder.presentation.ecg import EcgTab
 from cardiorecorder.presentation.licences import LICENCES
@@ -38,9 +39,7 @@ class MainWindow(TranslatedWidget):
         self.resize(1200, 780)
 
         self.banner = label()
-        self.banner.setStyleSheet(
-            "background:#fff4ce;color:#3b2f00;border:1px solid #e0c060;padding:6px;"
-        )
+        self.banner.setObjectName("banner")
         self.text(
             self.banner.setText,
             lambda: self.tr(
@@ -61,6 +60,7 @@ class MainWindow(TranslatedWidget):
         self.recordings = RecordingsTab(model)
         self.tabs = QTabWidget()
         self.tabs.setDocumentMode(True)  # no frame with a background of its own
+        self.tabs.tabBar().setDrawBase(False)
         for tab in self._tabs():
             self.tabs.addTab(tab, "")
 
@@ -81,6 +81,8 @@ class MainWindow(TranslatedWidget):
 
         box = QVBoxLayout(self)
         box.addLayout(top)
+        self.battery_alerts = BatteryAlerts(model)
+        box.addWidget(self.battery_alerts)
         box.addWidget(self.tabs, 1)
         box.addLayout(bottom)
         model.engine_changed.connect(self._show_engine)

@@ -2,6 +2,14 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="es">
 <context>
+    <name>BatteryAlerts</name>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/battery_alerts.py" line="17"/>
+        <source>OK</source>
+        <translation>Aceptar</translation>
+    </message>
+</context>
+<context>
     <name>ChannelNamesDialog</name>
     <message>
         <location filename="../src/cardiorecorder/presentation/headset_controls.py" line="90"/>
@@ -42,59 +50,54 @@
         <translation>Buscar de nuevo</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="91"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="92"/>
         <source>A headset connects over Bluetooth when you open or record its signal. It can be connected to one program only: close BrainAccess Board and the tablet app.</source>
         <translation>Un casco se conecta por Bluetooth cuando usted abre o graba su señal. Solo puede estar conectado a un programa: cierre BrainAccess Board y la aplicación de la tableta.</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="124"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="125"/>
         <source>Searching…</source>
         <translation>Buscando…</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="128"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="129"/>
         <source>Headsets found: {n}</source>
         <translation>Cascos encontrados: {n}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="130"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="131"/>
         <source>No headsets found. Switch the headset on, make sure that no other program is connected to it, and search again.</source>
         <translation>No se encontraron cascos. Encienda el casco, asegúrese de que ningún otro programa esté conectado a él y busque de nuevo.</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="102"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="103"/>
         <source>Check impedance</source>
         <translation>Comprobar impedancia</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="105"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="106"/>
         <source>Channel names…</source>
         <translation>Nombres de los canales…</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="135"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="136"/>
         <source>Bluetooth can’t be used: {message}</source>
         <translation>No se puede usar Bluetooth: {message}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="149"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="150"/>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="150"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="151"/>
         <source>Channels</source>
         <translation>Canales</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="151"/>
+        <location filename="../src/cardiorecorder/presentation/devices.py" line="152"/>
         <source>Rate (Hz)</source>
         <translation>Frecuencia (Hz)</translation>
-    </message>
-    <message>
-        <location filename="../src/cardiorecorder/presentation/devices.py" line="265"/>
-        <source>Battery: {percent} %</source>
-        <translation>Batería: {percent} %</translation>
     </message>
     <message>
         <location filename="../src/cardiorecorder/presentation/devices.py" line="268"/>
@@ -210,87 +213,87 @@
         <translation>Colocación de electrodos…</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="296"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="297"/>
         <source>Start</source>
         <translation>Iniciar</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="297"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="298"/>
         <source>Stop</source>
         <translation>Detener</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="346"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="347"/>
         <source>Heart rate (beats/min)</source>
         <translation>Frecuencia cardíaca (latidos/min)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="347"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="348"/>
         <source>Findings to review now</source>
         <translation>Hallazgos actuales para revisar</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="362"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="363"/>
         <source>RR intervals over time</source>
         <translation>Intervalos RR en el tiempo</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="363"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="364"/>
         <source>Heart rate variability</source>
         <translation>Variabilidad de la frecuencia cardíaca</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="364"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="365"/>
         <source>Poincaré plot (RRₙ vs RRₙ₊₁)</source>
         <translation>Gráfico de Poincaré (RRₙ vs RRₙ₊₁)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="415"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="416"/>
         <source>No headset found: switch it on and search in Devices.</source>
         <translation>No se encontró ningún casco: enciéndalo y búsquelo en Dispositivos.</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="455"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="456"/>
         <source>Leads</source>
         <translation>Derivaciones</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="456"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="457"/>
         <source>Measurements</source>
         <translation>Mediciones</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="457"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="458"/>
         <source>Rhythm and HRV</source>
         <translation>Ritmo y VFC</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="458"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="459"/>
         <source>Findings ({n})</source>
         <translation>Hallazgos ({n})</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="465"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="466"/>
         <source>Beats</source>
         <translation>Latidos</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="474"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="475"/>
         <source>Waiting for data…</source>
         <translation>Esperando datos…</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="477"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="478"/>
         <source>Last minute</source>
         <translation>Último minuto</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="477"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="478"/>
         <source>Since start</source>
         <translation>Desde el inicio</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/ecg.py" line="487"/>
+        <location filename="../src/cardiorecorder/presentation/ecg.py" line="488"/>
         <source>RR irregularity (last {n}): nRMSSD {rmssd} · entropy {entropy} · turning points {points} (random: {low}–{high})</source>
         <translation>Irregularidad RR (últimos {n}): nRMSSD {rmssd} · entropía {entropy} · puntos de giro {points} (aleatorio: {low}–{high})</translation>
     </message>
@@ -460,86 +463,86 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="47"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="46"/>
         <source>Informative only. This software is not a medical device and must not be used for diagnosis or treatment decisions.</source>
         <translation>Solo informativo. Este software no es un producto sanitario y no debe utilizarse para diagnósticos ni decisiones de tratamiento.</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="52"/>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="141"/>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="144"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="51"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="143"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="146"/>
         <source>Settings</source>
         <translation>Ajustes</translation>
     </message>
     <message>
         <location filename="../src/cardiorecorder/presentation/main_window.py" line="73"/>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="150"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="152"/>
         <source>Licences</source>
         <translation>Licencias</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="95"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="97"/>
         <source>Devices</source>
         <translation>Dispositivos</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="96"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="98"/>
         <source>ECG</source>
         <translation>ECG</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="97"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="99"/>
         <source>Recordings</source>
         <translation>Grabaciones</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="108"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="110"/>
         <source>Engine: starting…</source>
         <translation>Motor: iniciando…</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="109"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="111"/>
         <source>Engine: running (PID {pid})</source>
         <translation>Motor: en marcha (PID {pid})</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="110"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="112"/>
         <source>Engine: not responding</source>
         <translation>Motor: no responde</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="112"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="114"/>
         <source>Engine: stopped. Restart the app; a recording is kept up to this moment.</source>
         <translation>Motor: detenido. Reinicie la app; la grabación se conserva hasta este momento.</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="117"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="119"/>
         <source>Settings could not be saved: {message}</source>
         <translation>No se pudieron guardar los ajustes: {message}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="128"/>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="142"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="130"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="144"/>
         <source>Close</source>
         <translation>Cerrar</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="160"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="162"/>
         <source>Recording is running</source>
         <translation>Hay una grabación en curso</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="161"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="163"/>
         <source>Finish the recording and close the app?</source>
         <translation>¿Finalizar la grabación y cerrar la app?</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="162"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="164"/>
         <source>Finish and close</source>
         <translation>Finalizar y cerrar</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/main_window.py" line="163"/>
+        <location filename="../src/cardiorecorder/presentation/main_window.py" line="165"/>
         <source>Keep recording</source>
         <translation>Seguir grabando</translation>
     </message>
@@ -645,47 +648,47 @@
 <context>
     <name>RecordingControls</name>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="89"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="90"/>
         <source>Record…</source>
         <translation>Grabar…</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="91"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="92"/>
         <source>Marker</source>
         <translation>Marca</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="92"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="93"/>
         <source>Stop recording</source>
         <translation>Detener grabación</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="96"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="97"/>
         <source>Marker text (optional)</source>
         <translation>Texto de la marca (opcional)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="128"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="129"/>
         <source>Recording stopped: {message}</source>
         <translation>Grabación detenida: {message}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="134"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="135"/>
         <source>nothing to record yet: open a live view</source>
         <translation>aún no hay nada que grabar: abra una vista en vivo</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="137"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="138"/>
         <source>no data from: {names}</source>
         <translation>sin datos de: {names}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="139"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="140"/>
         <source>headsets: {n}</source>
         <translation>cascos: {n}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="140"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="141"/>
         <source>markers: {n}</source>
         <translation>marcas: {n}</translation>
     </message>
@@ -900,7 +903,7 @@
         <translation>Grabar</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="71"/>
+        <location filename="../src/cardiorecorder/presentation/recording_controls.py" line="72"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
@@ -908,207 +911,253 @@
 <context>
     <name>Texts</name>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="16"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="17"/>
         <source>CardioRecorder is already running on this computer.</source>
         <translation>CardioRecorder ya está en marcha en este ordenador.</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="20"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="21"/>
         <source>Error: {message}</source>
         <translation>Error: {message}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="26"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="27"/>
         <source>Signal stopped: {message}</source>
         <translation>Señal detenida: {message}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="28"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="29"/>
         <source>Connecting…</source>
         <translation>Conectando…</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="30"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="31"/>
         <source>No data is arriving: check that the headset is on and streaming.</source>
         <translation>No llegan datos: compruebe que el casco está encendido y transmitiendo.</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="40"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="39"/>
+        <source>less than 5 min</source>
+        <translation>menos de 5 min</translation>
+    </message>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="41"/>
+        <source>about {m} min</source>
+        <translation>aprox. {m} min</translation>
+    </message>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="43"/>
+        <source>about {h} h {m} min</source>
+        <translation>aprox. {h} h {m} min</translation>
+    </message>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="44"/>
+        <source>about {h} h</source>
+        <translation>aprox. {h} h</translation>
+    </message>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="49"/>
+        <source>Battery: {percent} %</source>
+        <translation>Batería: {percent} %</translation>
+    </message>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="51"/>
+        <source>charging</source>
+        <translation>cargando</translation>
+    </message>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="53"/>
+        <source>measuring time left…</source>
+        <translation>midiendo cuánto durará…</translation>
+    </message>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="55"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="63"/>
+        <source>{time} left</source>
+        <translation>quedan {time}</translation>
+    </message>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="60"/>
+        <source>{name}: battery {percent} %</source>
+        <translation>{name}: batería {percent} %</translation>
+    </message>
+    <message>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="71"/>
         <source>good</source>
         <translation>buena</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="41"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="72"/>
         <source>usable</source>
         <translation>utilizable</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="42"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="73"/>
         <source>poor: press the electrode or add gel</source>
         <translation>mala: presione el electrodo o añada gel</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="43"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="74"/>
         <source>no contact</source>
         <translation>sin contacto</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="51"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="82"/>
         <source>Starting…</source>
         <translation>Iniciando…</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="52"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="83"/>
         <source>Signal OK</source>
         <translation>Señal correcta</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="53"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="84"/>
         <source>No signal: check the electrodes</source>
         <translation>Sin señal: revise los electrodos</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="55"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="86"/>
         <source>Noisy signal: keep still, check the electrodes</source>
         <translation>Señal con ruido: quieto, revise los electrodos</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="59"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="90"/>
         <source>No heartbeat detected: check the electrodes and the lead</source>
         <translation>No se detecta latido: revise los electrodos y la derivación</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="67"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="98"/>
         <source>usual</source>
         <translation>habituales</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="68"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="99"/>
         <source>premature</source>
         <translation>prematuros</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="69"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="100"/>
         <source>wide / different</source>
         <translation>anchos / distintos</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="70"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="101"/>
         <source>not classified</source>
         <translation>sin clasificar</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="88"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="119"/>
         <source>Poor signal in {leads}</source>
         <translation>Señal deficiente en {leads}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="90"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="121"/>
         <source>Lead I upside down (negative P and QRS): check the arm electrodes (LA and RA swapped?)</source>
         <translation>Derivación I invertida (P y QRS negativos): revise los electrodos de los brazos (¿LA y RA intercambiados?)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="97"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="128"/>
         <source>Fast heart rate, up to {value} bpm (limit {limit})</source>
         <translation>Frecuencia cardíaca alta, hasta {value} lpm (límite {limit})</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="102"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="133"/>
         <source>Slow heart rate, down to {value} bpm (limit {limit})</source>
         <translation>Frecuencia cardíaca baja, hasta {value} lpm (límite {limit})</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="107"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="138"/>
         <source>Pause between beats, longest {value} s (limit {limit} s)</source>
         <translation>Pausa entre latidos, la más larga {value} s (límite {limit} s)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="113"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="144"/>
         <source>Irregular RR intervals without a pattern, as seen in atrial fibrillation or frequent premature beats: review the trace</source>
         <translation>Intervalos RR irregulares sin patrón, como en la fibrilación auricular o latidos prematuros frecuentes: revise el trazado</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="119"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="150"/>
         <source>No clear P wave in the median beat</source>
         <translation>Sin onda P clara en el latido mediano</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="121"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="152"/>
         <source>Premature beats with the usual shape</source>
         <translation>Latidos prematuros de forma habitual</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="123"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="154"/>
         <source>Beats with a wide or different shape</source>
         <translation>Latidos de forma ancha o distinta</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="125"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="156"/>
         <source>Run of {value} wide beats in a row</source>
         <translation>Racha de {value} latidos anchos seguidos</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="128"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="159"/>
         <source>Premature or wide beats: {value} % of beats in a minute (limit {limit} %)</source>
         <translation>Latidos prematuros o anchos: {value} % de los latidos en un minuto (límite {limit} %)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="136"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="167"/>
         <source>PR interval {value} ms (above {limit})</source>
         <translation>Intervalo PR {value} ms (más de {limit})</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="140"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="171"/>
         <source>PR interval {value} ms (below {limit})</source>
         <translation>Intervalo PR {value} ms (menos de {limit})</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="144"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="175"/>
         <source>QRS duration {value} ms ({limit} or more)</source>
         <translation>Duración QRS {value} ms ({limit} o más)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="148"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="179"/>
         <source>QTc (Bazett) {value} ms (above {limit})</source>
         <translation>QTc (Bazett) {value} ms (más de {limit})</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="152"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="183"/>
         <source>QTc (Bazett) {value} ms (below {limit})</source>
         <translation>QTc (Bazett) {value} ms (menos de {limit})</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="156"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="187"/>
         <source>QRS axis {value}° (left of {limit}°)</source>
         <translation>Eje QRS {value}° (a la izquierda de {limit}°)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="160"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="191"/>
         <source>QRS axis {value}° (right of {limit}°)</source>
         <translation>Eje QRS {value}° (a la derecha de {limit}°)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="163"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="194"/>
         <source>QRS axis {value}° (between −90° and ±180°)</source>
         <translation>Eje QRS {value}° (entre −90° y ±180°)</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="166"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="197"/>
         <source>ST elevation up to {value} mV in {leads}</source>
         <translation>Elevación del ST hasta {value} mV en {leads}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="170"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="201"/>
         <source>ST depression down to {value} mV in {leads}</source>
         <translation>Descenso del ST hasta {value} mV en {leads}</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="174"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="205"/>
         <source>Low QRS voltage in the limb leads, largest {value} mV (below {limit})</source>
         <translation>Bajo voltaje QRS en derivaciones de miembros, máximo {value} mV (menos de {limit})</translation>
     </message>
     <message>
-        <location filename="../src/cardiorecorder/presentation/texts.py" line="184"/>
+        <location filename="../src/cardiorecorder/presentation/texts.py" line="215"/>
         <source>High QRS voltage: Sokolow–Lyon {value} mV ({limit} or more)</source>
         <translation>Voltaje QRS alto: Sokolow-Lyon {value} mV ({limit} o más)</translation>
     </message>

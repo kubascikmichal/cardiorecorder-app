@@ -198,4 +198,17 @@
     <string name="guide_ecg1_place">Eine Ableitung: „−“ direkt unter das rechte Schlüsselbein, „+“ auf die linken unteren Rippen (wie Ableitung II: große, positive R-Zacken). Unter dem linken Schlüsselbein stattdessen ergibt eine Kurve wie Ableitung I mit kleineren Wellen.</string>
     <string name="guide_ecg1_ref">REF und Bias des Headsets ebenfalls an den Körper, auf die rechten unteren Rippen, einige cm auseinander (nicht Teil der Ableitung, aber für ein sauberes Signal nötig).</string>
     <string name="guide_ecg1_channels">Im Tab EKG „Eine Ableitung“ wählen und die Kanäle der Elektroden + und − auswählen. Ist nur „+“ angeschlossen, für − „Referenzelektrode“ wählen: die Ableitung ist dann + gegen REF.</string>
+
+    <!-- Headset battery -->
+    <string name="battery_channel">Akku des Headsets</string>
+    <string name="battery_low_title">Akku des Headsets wird schwach</string>
+    <string name="battery_low_text">%1$s: Akku %2$d %%</string>
+    <string name="battery_percent">Akku: %1$d %%</string>
+    <string name="battery_charging">wird geladen</string>
+    <string name="battery_measuring">Restlaufzeit wird gemessen…</string>
+    <string name="battery_left">noch %1$s</string>
+    <string name="battery_less_5">weniger als 5 min</string>
+    <string name="battery_min">etwa %1$d min</string>
+    <string name="battery_h_min">etwa %1$d h %2$d min</string>
+    <string name="battery_h">etwa %1$d h</string>
 </resources>

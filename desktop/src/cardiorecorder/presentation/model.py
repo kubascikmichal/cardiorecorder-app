@@ -22,6 +22,9 @@ class AppModel(QObject):
     """New search result, or a headset was set up differently."""
     signal_data = Signal(object)
     signal_status = Signal(object)
+    battery_alert = Signal(str, object)
+    """Name of the headset and its `Battery`."""
+    battery_fine = Signal(str)
     impedance_status = Signal(object)
     recording_changed = Signal()
     recordings_changed = Signal()
@@ -50,6 +53,7 @@ class AppModel(QObject):
         self._last_beat_at = time.monotonic()
         self._engine_state = ""
         self.background = Background(self)
+        self._alerted: dict[str, int] = {}
         self._timer = QTimer(self)
         self._timer.setInterval(POLL_MS)
         self._timer.timeout.connect(self.poll)
@@ -93,6 +97,8 @@ class AppModel(QObject):
                 self.streams_changed.emit()
             case m.SignalStatus():
                 self.signal_status.emit(event)
+            case m.BatteryStatus():
+                self._on_battery(event)
             case m.ImpedanceStatus():
                 self.impedance_status.emit(event)
             case m.RecordingStatus():
@@ -108,6 +114,15 @@ class AppModel(QObject):
                 self.ecg_changed.emit()
             case m.ExamplesReady():
                 self.recordings_changed.emit()
+
+    def _on_battery(self, event: m.BatteryStatus) -> None:
+        """Quiet, except when a headset reaches another of the alert levels."""
+        for name, battery in event.headsets:
+            if battery.alert > self._alerted.get(name, 0):
+                self.battery_alert.emit(name, battery)
+            self._alerted[name] = battery.alert
+            if not battery.alert:
+                self.battery_fine.emit(name)
 
     # ------------------------------------------------------------ streams
     def search(self) -> None:

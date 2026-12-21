@@ -200,4 +200,17 @@
     <string name="guide_ecg1_place">Jeden zvod: „−“ tesne pod pravú kľúčnu kosť, „+“ na ľavé dolné rebrá (ako zvod II: veľké, kladné vlny R). Pod ľavou kľúčnou kosťou namiesto toho dáva záznam ako zvod I s menšími vlnami.</string>
     <string name="guide_ecg1_ref">REF a bias headsetu tiež na telo, na pravé dolné rebrá, pár cm od seba (nie sú súčasťou zvodu, ale sú potrebné pre čistý signál).</string>
     <string name="guide_ecg1_channels">V karte EKG zvoľte „Jeden zvod“ a vyberte kanály elektród + a −. Ak je zapojená len „+“, zvoľte pre − „referenčná elektróda“: zvod je potom + voči REF.</string>
+
+    <!-- Headset battery -->
+    <string name="battery_channel">Batéria headsetu</string>
+    <string name="battery_low_title">Batéria headsetu sa míňa</string>
+    <string name="battery_low_text">%1$s: batéria %2$d %%</string>
+    <string name="battery_percent">Batéria: %1$d %%</string>
+    <string name="battery_charging">nabíja sa</string>
+    <string name="battery_measuring">meria sa, na ako dlho vydrží…</string>
+    <string name="battery_left">zostáva %1$s</string>
+    <string name="battery_less_5">menej ako 5 min</string>
+    <string name="battery_min">približne %1$d min</string>
+    <string name="battery_h_min">približne %1$d h %2$d min</string>
+    <string name="battery_h">približne %1$d h</string>
 </resources>

@@ -12,6 +12,7 @@ from pytestqt.qtbot import QtBot
 
 from cardiorecorder.application import messages as m
 from cardiorecorder.application.settings import Settings, Theme
+from cardiorecorder.domain.battery import Battery
 from cardiorecorder.domain.engine import Heartbeat
 from cardiorecorder.infrastructure.storage.examples import ensure_examples
 from cardiorecorder.infrastructure.storage.library import FileLibrary
@@ -147,8 +148,31 @@ def test_headset_is_set_up_in_devices(rig: Rig, monkeypatch: pytest.MonkeyPatch)
     assert shown.labels[:3] == ("LA", "ll", "Ch3")
     assert shown.nominal_srate == 500.0
     assert rig.store.load().configured(HEADSET) == shown
-    rig.happen(m.SignalStatus(shown, m.LinkState.OK, battery=64))
-    assert "64" in devices._battery.text()
+    for battery, text in (
+        (Battery(64), "Battery: 64 % · measuring time left…"),
+        (Battery(64, True), "Battery: 64 % · charging"),
+        (Battery(64, False, 210), "Battery: 64 % · about 3 h 30 min left"),
+        (Battery(12, False, 60, 1), "⚠ Battery: 12 % · about 1 h left"),
+    ):
+        rig.happen(m.SignalStatus(shown, m.LinkState.OK, battery=battery))
+        assert text in devices._battery.text()
+
+
+def test_battery_alerts_only_at_a_new_level(rig: Rig) -> None:
+    alerts = rig.window.battery_alerts
+
+    def report(*args: Any) -> bool:
+        rig.happen(m.BatteryStatus((("H1", Battery(*args)),)))
+        return alerts.isVisible()
+
+    assert not report(21, False, 60)
+    assert report(20, False, 60, 1)
+    assert "H1: battery 20 %, about 1 h left" in alerts.message.text()
+    button(alerts, "OK").click()
+    assert not report(19, False, 55, 1)
+    assert report(10, False, 25, 2)
+    assert not report(12, True)  # on the charger
+    assert report(20, False, None, 1)
 
 
 def test_impedance_is_shown_until_the_headset_is_needed(rig: Rig) -> None:

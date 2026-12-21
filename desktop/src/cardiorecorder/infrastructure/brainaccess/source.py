@@ -10,10 +10,11 @@ import time
 from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Protocol
 
 import numpy as np
 
+from cardiorecorder.domain.battery import Battery, BatteryForecast, Curve
 from cardiorecorder.domain.streams import DiscoveredStream, SampleChunk
 from cardiorecorder.infrastructure.brainaccess.sample_clock import SampleClock
 from cardiorecorder.infrastructure.brainaccess.sdk import Sdk, load_sdk
@@ -21,6 +22,8 @@ from cardiorecorder.infrastructure.brainaccess.sdk import Sdk, load_sdk
 LINGER_S = 5.0
 """An unused headset stays connected this long, so that changing screens doesn't reconnect."""
 RETRY_S = 2.0
+BREAK_S = 120.0
+"""After a longer break the battery's drain is measured anew."""
 CLOSE_S = 5.0
 _OFFSET_EVERY_S = 5.0
 _BASIC_RATES = (250, 500)
@@ -51,6 +54,14 @@ def _expected(name: str) -> _Properties:
     """What the advertised name ("BA EXG8 003") says about a headset."""
     model = [*name.split(), "", ""][1].upper()
     return _Properties(_CHANNELS.get(model, 8), _RATES.get(model, _BASIC_RATES))
+
+
+class BatteryCurves(Protocol):
+    """Where the battery curves are kept between the sessions."""
+
+    def load(self, headset: str) -> Curve: ...
+
+    def save(self, headset: str, curve: Curve) -> None: ...
 
 
 class BleInlet:
@@ -94,9 +105,15 @@ class _Headset:
         radio: threading.Lock,
         clock: Clock,
         learned: Callable[[str, _Properties], None],
+        *,
+        curves: BatteryCurves | None,
     ) -> None:
         self.name = name
-        self.battery: int | None = None
+        self._curves = curves
+        self._battery = BatteryForecast(curves.load(name) if curves is not None else None)
+        self._battery_lock = threading.Lock()  # the SDK reports in a thread of its own
+        self._connected = False
+        self._left_at = -math.inf
         self._sdk, self._radio, self._clock, self._learned = sdk, radio, clock, learned
         self._changed = threading.Condition()
         self._inlets: tuple[BleInlet, ...] = ()
@@ -109,6 +126,11 @@ class _Headset:
     @property
     def in_use(self) -> bool:
         return self._thread is not None
+
+    @property
+    def battery(self) -> Battery | None:
+        with self._battery_lock:
+            return self._battery.state(self._clock()) if self._connected else None
 
     def attach(self, inlet: BleInlet) -> None:
         with self._changed:
@@ -167,7 +189,9 @@ class _Headset:
                     self._changed.wait_for(lambda: self._closing, RETRY_S)
 
     def _release(self, manager: Any) -> None:
-        self.battery = None
+        with self._battery_lock:
+            if self._connected:
+                self._connected, self._left_at = False, self._clock()
         if manager is not None:
             manager.destroy()
 
@@ -186,13 +210,24 @@ class _Headset:
         manager.set_callback_battery(self._on_battery)
         with self._radio:
             manager.connect(self.name)
+        with self._battery_lock:
+            if self._clock() - self._left_at > BREAK_S:
+                self._battery.interrupt()
+            self._connected = True
         self._on_battery(manager.get_battery_info())
         model = manager.get_device_info().device_model.name
         channels = manager.get_device_features().electrode_count()
         self._learned(self.name, _Properties(channels, _RATES.get(model, _BASIC_RATES)))
 
     def _on_battery(self, info: Any) -> None:
-        self.battery = int(info.level) or None  # 0 also means "not reported yet"
+        if info.level:  # 0 also means "not reported yet"
+            charging = bool(info.is_charging or info.is_charger_connected)
+            with self._battery_lock:
+                before = self._battery.curve
+                self._battery.add(self._clock(), int(info.level), charging)
+                curve = self._battery.curve
+            if self._curves is not None and curve != before:
+                self._curves.save(self.name, curve)
 
     def _on_disconnect(self) -> None:
         with self._changed:
@@ -258,9 +293,14 @@ class _Headset:
 class BrainAccessSource:
     """Finds headsets and opens them. `clock` is the clock of the time stamps."""
 
-    def __init__(self, clock: Clock, load: Callable[[], Sdk] = load_sdk) -> None:
+    def __init__(
+        self,
+        clock: Clock,
+        load: Callable[[], Sdk] = load_sdk,
+        curves: BatteryCurves | None = None,
+    ) -> None:
         self.problem = ""
-        self.clock, self._load = clock, load
+        self.clock, self._load, self._curves = clock, load, curves
         self._sdk: Sdk | None = None
         self._lock = threading.Lock()
         self._radio = threading.Lock()
@@ -324,7 +364,9 @@ class BrainAccessSource:
         with self._lock:
             headset = self._headsets.get(stream.source_id)
             if headset is None:
-                headset = _Headset(stream.source_id, sdk, self._radio, self.clock, self._learn)
+                headset = _Headset(
+                    stream.source_id, sdk, self._radio, self.clock, self._learn, curves=self._curves
+                )
                 self._headsets[stream.source_id] = headset
         mode = _Mode(int(stream.nominal_srate), stream.channel_count, impedance)
         return BleInlet(headset, mode, raw, self.clock)
@@ -332,9 +374,14 @@ class BrainAccessSource:
     def _learn(self, name: str, properties: _Properties) -> None:
         self._properties[name] = properties
 
-    def battery(self, stream: DiscoveredStream) -> int | None:
+    def battery(self, stream: DiscoveredStream) -> Battery | None:
         headset = self._headsets.get(stream.source_id)
         return headset.battery if headset is not None else None
+
+    def batteries(self) -> dict[str, Battery]:
+        with self._lock:
+            headsets = sorted(self._headsets.items())
+        return {name: b for name, h in headsets if (b := h.battery) is not None}
 
     def close(self) -> None:
         """Lets go of all headsets, so that they stop sending and can be found again."""
