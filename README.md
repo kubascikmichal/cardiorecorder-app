@@ -57,3 +57,7 @@ Put `storeFile`, `storePassword`, `keyAlias` and `keyPassword` in `keystore.prop
 | `app/src/brainaccess`, `app/src/nosdk` | Headset connection, and its placeholder when the SDK is missing |
 
 The ECG code started as a copy of the one in NeuroRehab. The two are now separate: a fix in one has to be copied to the other by hand. Recordings keep the same format, so both apps' files can be read the same way.
+
+## Licence
+
+CardioRecorder is released under the [MIT licence](LICENSE). The BrainAccess SDK isn't part of this repository and has its own licence from Neurotechnology.
