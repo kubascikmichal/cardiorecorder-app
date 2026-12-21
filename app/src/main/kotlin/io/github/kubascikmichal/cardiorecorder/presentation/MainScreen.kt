@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -31,13 +33,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Tab
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -84,35 +89,50 @@ fun AppFrame(
     onTab: (Tab) -> Unit,
     content: @Composable (Modifier) -> Unit,
 ) {
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.window_title)) },
-                actions = {
-                    recording()
-                    TextButton(onClick = onOpenSettings, modifier = Modifier.testTag("openSettings")) {
-                        Text(stringResource(R.string.settings_open))
+    ProvideWindowSize {
+        val compact = LocalCompact.current
+        val narrow = LocalNarrow.current
+        var showLicences by remember { mutableStateOf(false) }
+        Scaffold(
+            topBar = {
+                TopAppBar(
+                    title = { Text(stringResource(R.string.window_title), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    actions = {
+                        // Upright phones: the recording controls get their own row below.
+                        if (!narrow) recording()
+                        TextButton(onClick = onOpenSettings, modifier = Modifier.testTag("openSettings")) {
+                            Text(stringResource(R.string.settings_open))
+                        }
+                        if (compact && !narrow) {
+                            TextButton(onClick = { showLicences = true }) { Text(stringResource(R.string.licences)) }
+                        }
+                    },
+                )
+            },
+        ) { padding ->
+            Column(
+                Modifier.padding(padding).padding(horizontal = if (compact) 8.dp else 16.dp).fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 12.dp),
+            ) {
+                if (narrow) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(onClick = { showLicences = true }) { Text(stringResource(R.string.licences)) }
+                        Spacer(Modifier.weight(1f))
+                        recording()
                     }
-                },
-            )
-        },
-    ) { padding ->
-        Column(
-            Modifier.padding(padding).padding(horizontal = 16.dp).fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(
-                stringResource(R.string.disclaimer),
-                color = Color(0xFF3B2F00),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(Color(0xFFFFF4CE))
-                    .border(1.dp, Color(0xFFE0C060))
-                    .padding(8.dp)
-                    .testTag("disclaimer"),
-            )
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                PrimaryTabRow(selectedTabIndex = tab.ordinal, modifier = Modifier.weight(1f)) {
+                }
+                Text(
+                    stringResource(R.string.disclaimer),
+                    color = Color(0xFF3B2F00),
+                    style = if (compact) MaterialTheme.typography.bodySmall else LocalTextStyle.current,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(Color(0xFFFFF4CE))
+                        .border(1.dp, Color(0xFFE0C060))
+                        .padding(if (compact) 6.dp else 8.dp)
+                        .testTag("disclaimer"),
+                )
+                val tabs: @Composable () -> Unit = {
                     Tab.entries.forEach { t ->
                         Tab(
                             selected = tab == t,
@@ -122,14 +142,24 @@ fun AppFrame(
                         )
                     }
                 }
+                if (compact) {
+                    // Tab names do not fit side by side on a phone: the row scrolls.
+                    PrimaryScrollableTabRow(selectedTabIndex = tab.ordinal, edgePadding = 0.dp, tabs = tabs)
+                } else {
+                    PrimaryTabRow(selectedTabIndex = tab.ordinal, modifier = Modifier.fillMaxWidth(), tabs = tabs)
+                }
+                content(Modifier.weight(1f).fillMaxWidth())
+                // Phones: version info is in the licences dialog, the button at the top.
+                if (!compact) {
+                    Row(Modifier.padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(runtimeInfo, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                        TextButton(onClick = { showLicences = true }) { Text(stringResource(R.string.licences)) }
+                    }
+                }
             }
-            content(Modifier.weight(1f).fillMaxWidth())
-            var showLicences by remember { mutableStateOf(false) }
-            Row(Modifier.padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(runtimeInfo, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
-                TextButton(onClick = { showLicences = true }) { Text(stringResource(R.string.licences)) }
-            }
-            if (showLicences) LicencesDialog(licences, onDismiss = { showLicences = false })
+        }
+        if (showLicences) {
+            LicencesDialog(if (compact) runtimeInfo + "\n\n" + licences else licences, onDismiss = { showLicences = false })
         }
     }
 }
@@ -147,7 +177,14 @@ fun DevicesTab(
     modifier: Modifier,
     batteries: Map<String, Battery> = emptyMap(),
 ) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    if (LocalCompact.current) {
+        // Phones: one column that scrolls, the live signal under the stream list.
+        Column(modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            SourcesCard(state.sources, onGrantBluetooth)
+            StreamsCard(state, canMeasureImpedance, onSearch, onSelect, onImpedance, onSampleRate, Modifier.fillMaxWidth())
+            PreviewCard(state, batteries, Modifier.fillMaxWidth().height(if (state.preview == null) 96.dp else 340.dp))
+        }
+    } else Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         SourcesCard(state.sources, onGrantBluetooth)
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val streams: @Composable (Modifier) -> Unit = {
@@ -176,14 +213,25 @@ private fun SourcesCard(sources: List<SourceStatus>, onGrantBluetooth: () -> Uni
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(R.string.sources_title), style = MaterialTheme.typography.titleMedium)
+            val compact = LocalCompact.current
             sources.forEach { s ->
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("source_${s.id}")) {
-                    Text(sourceName(s.id), fontWeight = FontWeight.Medium, modifier = Modifier.width(220.dp))
-                    Text(availabilityText(s.availability), modifier = Modifier.weight(1f))
-                    val needsPermission =
-                        (s.availability as? Availability.Unavailable)?.reason == Reason.BLUETOOTH_PERMISSION
-                    if (needsPermission) {
-                        OutlinedButton(onClick = onGrantBluetooth) { Text(stringResource(R.string.grant_bluetooth)) }
+                val needsPermission =
+                    (s.availability as? Availability.Unavailable)?.reason == Reason.BLUETOOTH_PERMISSION
+                if (compact) {
+                    Column(Modifier.testTag("source_${s.id}")) {
+                        Text(sourceName(s.id), fontWeight = FontWeight.Medium)
+                        Text(availabilityText(s.availability))
+                        if (needsPermission) {
+                            OutlinedButton(onClick = onGrantBluetooth) { Text(stringResource(R.string.grant_bluetooth)) }
+                        }
+                    }
+                } else {
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("source_${s.id}")) {
+                        Text(sourceName(s.id), fontWeight = FontWeight.Medium, modifier = Modifier.width(220.dp))
+                        Text(availabilityText(s.availability), modifier = Modifier.weight(1f))
+                        if (needsPermission) {
+                            OutlinedButton(onClick = onGrantBluetooth) { Text(stringResource(R.string.grant_bluetooth)) }
+                        }
                     }
                 }
             }
@@ -216,8 +264,9 @@ private fun StreamsCard(
             state.deviceError?.let {
                 Text(stringResource(R.string.error_prefix, it), color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("deviceError"))
             }
+            val compact = LocalCompact.current
             Spacer(Modifier.height(8.dp))
-            Row(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+            if (!compact) Row(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
                 listOf(
                     R.string.col_name to 1.6f, R.string.col_channels to 0.9f,
                     R.string.col_rate to 1f, R.string.col_device to 0.9f, R.string.impedance to 1.3f,
@@ -234,39 +283,78 @@ private fun StreamsCard(
                     modifier = Modifier.padding(vertical = 12.dp).testTag("noStreams"),
                 )
             }
-            LazyColumn {
-                items(state.streams, key = { it.sourceId + "/" + it.stream.sourceId }) { found ->
-                    val s = found.stream
-                    val selected = state.preview?.stream == s
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .clickable { onSelect(found) }
-                            .background(if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
-                            .padding(vertical = 4.dp)
-                            .testTag("streamRow"),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Cell(s.name, 1.6f)
-                        Cell(s.channelCount.toString(), 0.9f)
-                        Box(Modifier.weight(1f)) {
-                            when {
-                                state.rateChanging == s.sourceId -> Text(stringResource(R.string.rate_changing))
-                                // Only devices the app can configure; others stream at their own rate.
-                                canMeasureImpedance && s.sampleRates.size > 1 ->
-                                    RateMenu(s, enabled = state.rateChanging == null) { onSampleRate(found, it) }
-                                else -> Text(formatRate(s.nominalSrate), maxLines = 1)
-                            }
-                        }
-                        Cell(s.origin, 0.9f)
-                        Box(Modifier.weight(1.3f)) {
-                            OutlinedButton(onClick = { onImpedance(s) }, enabled = canMeasureImpedance) {
-                                Text(stringResource(R.string.impedance_check), maxLines = 1)
-                            }
-                        }
-                    }
+            val row: @Composable (FoundStream) -> Unit = { found ->
+                StreamRow(found, state, canMeasureImpedance, compact, onSelect, onImpedance, onSampleRate)
+            }
+            // A phone scrolls the whole tab, and a lazy list cannot sit in a scrolling column.
+            if (compact) {
+                Column {
+                    state.streams.forEach { found -> key(found.sourceId + "/" + found.stream.sourceId) { row(found) } }
+                }
+            } else {
+                LazyColumn {
+                    items(state.streams, key = { it.sourceId + "/" + it.stream.sourceId }) { row(it) }
                 }
             }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun StreamRow(
+    found: FoundStream,
+    state: MainUiState,
+    canMeasureImpedance: Boolean,
+    compact: Boolean,
+    onSelect: (FoundStream) -> Unit,
+    onImpedance: (DiscoveredStream) -> Unit,
+    onSampleRate: (FoundStream, Int) -> Unit,
+) {
+    val s = found.stream
+    val selected = state.preview?.stream == s
+    val rowModifier = Modifier
+        .fillMaxWidth()
+        .clickable { onSelect(found) }
+        .background(if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
+        .padding(vertical = 4.dp)
+        .testTag("streamRow")
+    val rate: @Composable () -> Unit = {
+        when {
+            state.rateChanging == s.sourceId -> Text(stringResource(R.string.rate_changing))
+            // Only devices the app can configure; others stream at their own rate.
+            canMeasureImpedance && s.sampleRates.size > 1 ->
+                RateMenu(s, enabled = state.rateChanging == null) { onSampleRate(found, it) }
+            else -> Text(formatRate(s.nominalSrate) + if (compact) " Hz" else "", maxLines = 1)
+        }
+    }
+    val impedance: @Composable () -> Unit = {
+        OutlinedButton(onClick = { onImpedance(s) }, enabled = canMeasureImpedance) {
+            Text(stringResource(R.string.impedance_check), maxLines = 1)
+        }
+    }
+    if (compact) {
+        // Phones: the stream's name and details on top, its controls wrapped underneath.
+        Column(rowModifier) {
+            Text(s.name, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.col_channels) + ": " + s.channelCount + " · " +
+                    stringResource(R.string.col_device) + ": " + s.origin,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                rate(); impedance()
+            }
+        }
+        HorizontalDivider()
+    } else {
+        Row(rowModifier, verticalAlignment = Alignment.CenterVertically) {
+            Cell(s.name, 1.6f)
+            Cell(s.channelCount.toString(), 0.9f)
+            Box(Modifier.weight(1f)) { rate() }
+            Cell(s.origin, 0.9f)
+            Box(Modifier.weight(1.3f)) { impedance() }
         }
     }
 }

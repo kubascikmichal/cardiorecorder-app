@@ -33,6 +33,8 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -69,8 +71,8 @@ import java.time.format.FormatStyle
 @Composable
 fun RecordingsTab(state: RecordingsViewModel.UiState, vm: RecordingsViewModel, modifier: Modifier) {
     var confirmDelete by remember { mutableStateOf<SessionInfo?>(null) }
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Card(Modifier.weight(1f).fillMaxHeight()) {
+    val list: @Composable (Modifier) -> Unit = { cardModifier ->
+        Card(cardModifier) {
             Column(Modifier.padding(12.dp)) {
                 Text(stringResource(R.string.recs_title), style = MaterialTheme.typography.titleMedium)
                 if (state.list.isEmpty()) {
@@ -90,7 +92,9 @@ fun RecordingsTab(state: RecordingsViewModel.UiState, vm: RecordingsViewModel, m
                 }
             }
         }
-        Card(Modifier.weight(2.6f).fillMaxHeight()) {
+    }
+    val detail: @Composable (Modifier) -> Unit = { cardModifier ->
+        Card(cardModifier) {
             Column(Modifier.padding(12.dp).fillMaxSize()) {
                 val info = (state.list + state.examples).firstOrNull { it.id == state.openId }
                 when {
@@ -98,6 +102,17 @@ fun RecordingsTab(state: RecordingsViewModel.UiState, vm: RecordingsViewModel, m
                     else -> RecordingDetail(info, state, vm, onDelete = { confirmDelete = info })
                 }
             }
+        }
+    }
+    if (LocalCompact.current) {
+        // Phones: the list, or the open recording on the whole screen; Back returns to the list.
+        val open = state.openId != null && (state.list + state.examples).any { it.id == state.openId }
+        BackHandler(enabled = open) { vm.close() }
+        if (open) detail(modifier.fillMaxHeight()) else list(modifier.fillMaxHeight())
+    } else {
+        Row(modifier, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            list(Modifier.weight(1f).fillMaxHeight())
+            detail(Modifier.weight(2.6f).fillMaxHeight())
         }
     }
     confirmDelete?.let { r ->
@@ -137,8 +152,10 @@ private fun RecordingItem(r: SessionInfo, selected: Boolean, active: Boolean, on
 private fun RecordingDetail(info: SessionInfo, state: RecordingsViewModel.UiState, vm: RecordingsViewModel, onDelete: () -> Unit) {
     val context = LocalContext.current
     val shareTitle = stringResource(R.string.recs_share)
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
+    val compact = LocalCompact.current
+    // Phones: the title above, the buttons wrapped underneath.
+    val header: @Composable (Modifier) -> Unit = { m ->
+        Column(m) {
             Text(displayLabel(info), style = MaterialTheme.typography.titleLarge)
             Text(
                 "${formatCreated(info.created)} · ${formatDuration(info.durationSeconds)} · %.1f MB · SHA-256 ${info.sha256.take(12)}…".format(info.bytes / 1e6),
@@ -146,6 +163,10 @@ private fun RecordingDetail(info: SessionInfo, state: RecordingsViewModel.UiStat
             )
             if (info.note.isNotEmpty()) Text(info.note, style = MaterialTheme.typography.bodyMedium)
         }
+    }
+    if (compact) header(Modifier)
+    ControlRow(spacing = 0.dp) {
+        if (!compact) header(Modifier.weight(1f))
         if (state.loaded != null && state.loaded.streams.isNotEmpty()) {
             val views = listOf(RecordingsViewModel.View.SIGNAL to R.string.recs_view_signal, RecordingsViewModel.View.ANALYSIS to R.string.recs_view_analysis)
             SingleChoiceSegmentedButtonRow {
@@ -192,7 +213,7 @@ private fun RecordingDetail(info: SessionInfo, state: RecordingsViewModel.UiStat
 private fun SignalView(rec: LoadedRecording, stream: XdfStream, state: RecordingsViewModel.UiState, vm: RecordingsViewModel) {
     val from = state.position
     val to = from + state.windowSeconds
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    ControlRow(spacing = 6.dp) {
         listOf(5.0, 10.0, 30.0, 60.0).forEach { w ->
             FilterChip(selected = state.windowSeconds == w, onClick = { vm.setWindow(w) }, label = { Text("%.0f s".format(w)) })
         }
@@ -321,9 +342,14 @@ private fun EcgAnalysisView(a: EcgAnalysis, t0: Double, vm: RecordingsViewModel)
         if (a.measurements.size > 1) {
             Slider(value = pick.toFloat(), onValueChange = { pick = it.toInt() }, valueRange = 0f..a.measurements.lastIndex.toFloat())
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Box(Modifier.width(300.dp)) { MeasurementTable(m, limits) }
-            MedianBeats(m, std, Modifier.weight(1f))
+        if (LocalCompact.current) {
+            MeasurementTable(m, limits)
+            MedianBeats(m, std, Modifier.fillMaxWidth())
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Box(Modifier.width(300.dp)) { MeasurementTable(m, limits) }
+                MedianBeats(m, std, Modifier.weight(1f))
+            }
         }
         StTable(m, std, limits)
         Text(stringResource(R.string.ecg_measure_note, m.beatsUsed), style = MaterialTheme.typography.bodySmall)
@@ -347,7 +373,7 @@ private fun EcgAnalysisView(a: EcgAnalysis, t0: Double, vm: RecordingsViewModel)
     Text(stringResource(R.string.recs_hr_over_time), style = MaterialTheme.typography.titleSmall)
     XYPlot(DoubleArray(a.hrTimes.size) { a.hrTimes[it] - t0 }, a.hr, Modifier.fillMaxWidth().height(180.dp), yUnit = " /min")
     Text(stringResource(R.string.ecg_poincare), style = MaterialTheme.typography.titleSmall)
-    PoincarePlot(a.beats.mapNotNull { it.rr }, Modifier.width(320.dp).height(280.dp))
+    PoincarePlot(a.beats.mapNotNull { it.rr }, Modifier.widthIn(max = 320.dp).fillMaxWidth().height(280.dp))
 }
 
 /** Examples get a translated name; recordings show their label (or id). */

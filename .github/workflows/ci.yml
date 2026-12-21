@@ -60,9 +60,19 @@ jobs:
       - run: uv run pytest
 
   ui-test:
-    name: UI smoke test (tablet emulator)
+    name: UI smoke test (${{ matrix.device }} emulator)
     needs: [build]
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: tablet
+            target: google_apis_tablet
+            profile: pixel_tablet
+          - device: phone
+            target: google_apis
+            profile: pixel_6
     steps:
       - uses: actions/checkout@v7
       - name: Enable KVM
@@ -78,8 +88,8 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 36
-          target: google_apis_tablet
+          target: ${{ matrix.target }}
           arch: x86_64
-          profile: pixel_tablet
+          profile: ${{ matrix.profile }}
           disable-animations: true
           script: ./gradlew :app:connectedDebugAndroidTest

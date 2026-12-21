@@ -17,6 +17,7 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -40,29 +41,41 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import io.github.kubascikmichal.cardiorecorder.R
 
-/** Wide dialog: drawing on the left, numbered steps on the right. */
+/** Wide dialog: drawing on the left, numbered steps on the right; on phones the steps under the drawing. */
 @Composable
 private fun GuideDialog(title: String, onDismiss: () -> Unit, header: @Composable () -> Unit = {}, drawing: @Composable (Modifier) -> Unit, steps: List<String>) {
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(shape = MaterialTheme.shapes.large, modifier = Modifier.width(1000.dp).padding(16.dp)) {
-            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        val compact = LocalCompact.current
+        Surface(
+            shape = MaterialTheme.shapes.large,
+            modifier = (if (compact) Modifier.fillMaxWidth().padding(8.dp) else Modifier.width(1000.dp).padding(16.dp)),
+        ) {
+            Column(
+                (if (compact) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(if (compact) 12.dp else 20.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                     TextButton(onClick = onDismiss) { Text(stringResource(R.string.close)) }
                 }
                 header()
-                Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                    drawing(Modifier.weight(1f).height(520.dp))
-                    Column(
-                        Modifier.weight(1f).heightIn(max = 520.dp).verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
+                val stepList: @Composable (Modifier) -> Unit = { m ->
+                    Column(m, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         steps.forEachIndexed { i, s ->
                             Row {
                                 Text("${i + 1}.", fontWeight = FontWeight.Bold, modifier = Modifier.width(28.dp))
                                 Text(s)
                             }
                         }
+                    }
+                }
+                if (compact) {
+                    drawing(Modifier.fillMaxWidth().height(380.dp))
+                    stepList(Modifier)
+                } else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                        drawing(Modifier.weight(1f).height(520.dp))
+                        stepList(Modifier.weight(1f).heightIn(max = 520.dp).verticalScroll(rememberScrollState()))
                     }
                 }
             }
@@ -152,7 +165,7 @@ fun EcgPlacementDialog(twelveLead: Boolean, onDismiss: () -> Unit) {
         title = stringResource(R.string.guide_ecg_title),
         onDismiss = onDismiss,
         header = {
-            SingleChoiceSegmentedButtonRow(Modifier.width(460.dp)) {
+            SingleChoiceSegmentedButtonRow(if (LocalCompact.current) Modifier.fillMaxWidth() else Modifier.width(460.dp)) {
                 listOf(true to R.string.ecg_mode_12, false to R.string.ecg_mode_single).forEachIndexed { i, (v, l) ->
                     SegmentedButton(selected = twelve == v, onClick = { twelve = v }, shape = SegmentedButtonDefaults.itemShape(i, 2)) { Text(stringResource(l)) }
                 }

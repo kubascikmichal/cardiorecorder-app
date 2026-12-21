@@ -2,7 +2,8 @@
 
 Measures and records ECG with a BrainAccess headset (for example the EXG8), connected over Bluetooth. In English, Slovak, German and Spanish.
 
-- **Tablet app** for Android, in Kotlin and Jetpack Compose: this page.
+- **Android app** for tablets and phones, in Kotlin and Jetpack Compose: this page. On a phone the panels stack
+  and each tab scrolls; CI runs the UI tests on a tablet and a phone emulator.
 - **Desktop app** for Linux and Windows, in Python: [desktop/README.md](desktop/README.md).
 
 Both write the same recordings.
@@ -29,7 +30,7 @@ You need JDK 21 or newer and the Android SDK; Android Studio brings both. Open t
 ./gradlew :core:test                      # unit tests, no Android needed
 ./gradlew :app:lintDebug                  # Android lint
 ./gradlew :app:assembleDebug              # APK in app/build/outputs/apk/debug/
-./gradlew :app:connectedDebugAndroidTest  # UI test on an emulator or tablet
+./gradlew :app:connectedDebugAndroidTest  # UI test on an emulator, tablet or phone
 ```
 
 The UI test uninstalls the app afterwards, which deletes its recordings and settings on that device.

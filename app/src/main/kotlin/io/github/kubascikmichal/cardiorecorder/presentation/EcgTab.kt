@@ -1,5 +1,6 @@
 package io.github.kubascikmichal.cardiorecorder.presentation
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -70,10 +71,12 @@ fun EcgTab(
     var view by rememberSaveable { mutableStateOf(EcgView.LEADS) }
     var guide by remember { mutableStateOf(false) }
     if (guide) EcgPlacementDialog(twelveLead = setup is TwelveLeadSetup, onDismiss = { guide = false })
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    val compact = LocalCompact.current
+    // Phones: the whole tab scrolls, with the views one under the other.
+    Column(if (compact) modifier.verticalScroll(rememberScrollState()) else modifier, verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp)) {
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                ControlRow {
                     Text(stringResource(R.string.ecg_device))
                     Picker(ecgDevices, device, { it.name }, enabled = !state.running) { device = it }
                     val d = device
@@ -93,7 +96,7 @@ fun EcgTab(
                     TextButton(onClick = { guide = true }, modifier = Modifier.testTag("ecgGuide")) {
                         Text("ⓘ  " + stringResource(R.string.guide_open))
                     }
-                    Spacer(Modifier.weight(1f))
+                    if (!compact) Spacer(Modifier.weight(1f))
                     if (!state.running) {
                         Button(
                             onClick = { val dd = device; val st = setup; if (dd != null && st != null) onStart(dd, st) },
@@ -108,7 +111,7 @@ fun EcgTab(
                 // While measuring only the device row: more room for the traces.
                 if (!state.running) when (val st = setup) {
                     is EcgLead -> {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        ControlRow {
                             Text(stringResource(R.string.ecg_lead_plus))
                             Picker(labels.indices.toList(), st.plus, { labels[it] }, enabled = !state.running) {
                                 setup = EcgLead(it, st.minus.takeIf { m -> m != it })
@@ -153,82 +156,142 @@ fun EcgTab(
         }
         state.error?.let { Text(stringResource(R.string.error_prefix, it), color = MaterialTheme.colorScheme.error) }
         if (state.stream == null || traces.isEmpty()) return@Column
-        Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Column(Modifier.weight(2.2f).fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf(
-                        EcgView.LEADS to stringResource(R.string.ecg_view_leads),
-                        EcgView.MEASUREMENTS to stringResource(R.string.ecg_view_measurements),
-                        EcgView.RHYTHM to stringResource(R.string.ecg_view_rhythm),
-                        EcgView.FINDINGS to stringResource(R.string.ecg_view_findings, state.findings.size),
-                    ).forEach { (v, label) ->
-                        FilterChip(selected = view == v, onClick = { view = v }, label = { Text(label) }, modifier = Modifier.testTag("ecgView_${v.name}"))
-                    }
+        val chips: @Composable (Modifier) -> Unit = { m ->
+        Row(m, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(
+                EcgView.LEADS to stringResource(R.string.ecg_view_leads),
+                EcgView.MEASUREMENTS to stringResource(R.string.ecg_view_measurements),
+                EcgView.RHYTHM to stringResource(R.string.ecg_view_rhythm),
+                EcgView.FINDINGS to stringResource(R.string.ecg_view_findings, state.findings.size),
+            ).forEach { (v, label) ->
+                FilterChip(selected = view == v, onClick = { view = v }, label = { Text(label) }, modifier = Modifier.testTag("ecgView_${v.name}"))
+            }
+        }
+        }
+        if (compact) {
+            HeartRateCard(state, onFindings = { view = EcgView.FINDINGS })
+            chips(Modifier.horizontalScroll(rememberScrollState()))
+            EcgViewBody(view, state, traces, scroll = false, Modifier.fillMaxWidth())
+        } else {
+            Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(Modifier.weight(2.2f).fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    chips(Modifier)
+                    EcgViewBody(view, state, traces, scroll = true, Modifier.weight(1f).fillMaxWidth())
                 }
-                when (view) {
-                    EcgView.LEADS -> LeadsView(state, traces, Modifier.weight(1f).fillMaxWidth())
-                    EcgView.MEASUREMENTS -> Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        val m = state.measurements
-                        if (m == null) Text(stringResource(R.string.ecg_waiting_measure)) else {
-                            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                                Box(Modifier.weight(1f)) { MeasurementTable(m, state.limits) }
-                                MedianBeats(m, state.standardLeads, Modifier.weight(if (state.twelveLead) 2f else 1f))
-                            }
-                            StTable(m, state.standardLeads, state.limits)
-                            Text(stringResource(R.string.ecg_measure_note, m.beatsUsed), style = MaterialTheme.typography.bodySmall)
+                Column(
+                    Modifier.weight(1f).fillMaxSize().verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    HeartRateCard(state, onFindings = null)
+                    Card(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(stringResource(R.string.findings_title) + " · " + stringResource(R.string.findings_active), style = MaterialTheme.typography.titleMedium)
+                            FindingsList(state.activeFindings, state.startTime, state.limits)
                         }
-                    }
-                    EcgView.RHYTHM -> Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text(stringResource(R.string.ecg_tachogram), style = MaterialTheme.typography.titleSmall)
-                        Tachogram(state.beats, state.startTime, Modifier.fillMaxWidth().height(200.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                            Column(Modifier.weight(1f)) {
-                                Text(stringResource(R.string.ecg_hrv), style = MaterialTheme.typography.titleSmall)
-                                HrvTable(listOf(stringResource(R.string.ecg_last_minute) to state.hrvRecent, stringResource(R.string.ecg_since_start) to state.hrvAll))
-                            }
-                            Column(Modifier.weight(1f)) {
-                                Text(stringResource(R.string.ecg_poincare), style = MaterialTheme.typography.titleSmall)
-                                PoincarePlot(state.beats.mapNotNull { it.rr }, Modifier.fillMaxWidth().height(240.dp))
-                            }
-                        }
-                        IrregularityText(state.irregularity)
-                    }
-                    EcgView.FINDINGS -> Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-                        FindingsList(state.findings.reversed(), state.startTime, state.limits)
                     }
                 }
             }
-            Column(
-                Modifier.weight(1f).fillMaxSize().verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Card(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(12.dp)) {
-                        Text(stringResource(R.string.ecg_heart_rate), style = MaterialTheme.typography.titleMedium)
-                        Row(verticalAlignment = Alignment.Bottom) {
-                            Text(
-                                state.heartRate?.let { "%.0f".format(it) } ?: "–",
-                                style = MaterialTheme.typography.displayMedium,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.testTag("ecgHr"),
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            Text(stringResource(R.string.ecg_bpm), modifier = Modifier.padding(bottom = 8.dp))
-                        }
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            LevelDot(state.quality.color())
-                            Spacer(Modifier.width(8.dp))
-                            Text(stringResource(state.quality.label()))
-                        }
-                        Spacer(Modifier.height(8.dp))
-                        BeatCounts(state.classCounts)
+        }
+    }
+}
+
+/**
+ * One of the views. [scroll]: the view scrolls by itself (tablets); otherwise the whole tab scrolls
+ * (phones) and the view's parts sit one under the other.
+ */
+@Composable
+private fun EcgViewBody(view: EcgView, state: EcgViewModel.UiState, traces: List<TimedTrace>, scroll: Boolean, modifier: Modifier) {
+    val stacked = !scroll
+    val body = if (scroll) modifier.verticalScroll(rememberScrollState()) else modifier
+    when (view) {
+        EcgView.LEADS -> LeadsView(state, traces, modifier)
+        EcgView.MEASUREMENTS -> Column(body, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            val m = state.measurements
+            if (m == null) Text(stringResource(R.string.ecg_waiting_measure)) else {
+                if (stacked) {
+                    MeasurementTable(m, state.limits)
+                    MedianBeats(m, state.standardLeads, Modifier.fillMaxWidth())
+                } else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        Box(Modifier.weight(1f)) { MeasurementTable(m, state.limits) }
+                        MedianBeats(m, state.standardLeads, Modifier.weight(if (state.twelveLead) 2f else 1f))
                     }
                 }
-                Card(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(stringResource(R.string.findings_title) + " · " + stringResource(R.string.findings_active), style = MaterialTheme.typography.titleMedium)
-                        FindingsList(state.activeFindings, state.startTime, state.limits)
+                StTable(m, state.standardLeads, state.limits)
+                Text(stringResource(R.string.ecg_measure_note, m.beatsUsed), style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        EcgView.RHYTHM -> Column(body, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(stringResource(R.string.ecg_tachogram), style = MaterialTheme.typography.titleSmall)
+            Tachogram(state.beats, state.startTime, Modifier.fillMaxWidth().height(if (stacked) 160.dp else 200.dp))
+            val hrv: @Composable () -> Unit = {
+                Text(stringResource(R.string.ecg_hrv), style = MaterialTheme.typography.titleSmall)
+                HrvTable(listOf(stringResource(R.string.ecg_last_minute) to state.hrvRecent, stringResource(R.string.ecg_since_start) to state.hrvAll))
+            }
+            val poincare: @Composable () -> Unit = {
+                Text(stringResource(R.string.ecg_poincare), style = MaterialTheme.typography.titleSmall)
+                PoincarePlot(state.beats.mapNotNull { it.rr }, Modifier.fillMaxWidth().height(240.dp))
+            }
+            if (stacked) {
+                Column { hrv() }
+                Column { poincare() }
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Column(Modifier.weight(1f)) { hrv() }
+                    Column(Modifier.weight(1f)) { poincare() }
+                }
+            }
+            IrregularityText(state.irregularity)
+        }
+        EcgView.FINDINGS -> Column(body, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (stacked) {
+                // Phones have no side column: the ongoing findings and beat counts come first here.
+                Text(stringResource(R.string.findings_title) + " · " + stringResource(R.string.findings_active), style = MaterialTheme.typography.titleSmall)
+                FindingsList(state.activeFindings, state.startTime, state.limits, showNote = false)
+                BeatCounts(state.classCounts)
+                HorizontalDivider()
+            }
+            FindingsList(state.findings.reversed(), state.startTime, state.limits)
+        }
+    }
+}
+
+/** Heart rate and signal quality; on phones ([onFindings] set) also a link to the ongoing findings. */
+@Composable
+private fun HeartRateCard(state: EcgViewModel.UiState, onFindings: (() -> Unit)?) {
+    val compact = onFindings != null
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp)) {
+            if (!compact) Text(stringResource(R.string.ecg_heart_rate), style = MaterialTheme.typography.titleMedium)
+            Row(verticalAlignment = Alignment.Bottom) {
+                Text(
+                    state.heartRate?.let { "%.0f".format(it) } ?: "–",
+                    style = if (compact) MaterialTheme.typography.displaySmall else MaterialTheme.typography.displayMedium,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.testTag("ecgHr"),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.ecg_bpm), modifier = Modifier.padding(bottom = 8.dp))
+                if (compact) {
+                    Spacer(Modifier.width(16.dp))
+                    Row(Modifier.padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        LevelDot(state.quality.color())
+                        Spacer(Modifier.width(8.dp))
+                        Text(stringResource(state.quality.label()))
                     }
+                }
+            }
+            if (!compact) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    LevelDot(state.quality.color())
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(state.quality.label()))
+                }
+                Spacer(Modifier.height(8.dp))
+                BeatCounts(state.classCounts)
+            } else if (state.activeFindings.isNotEmpty()) {
+                TextButton(onClick = onFindings, modifier = Modifier.testTag("ecgActiveFindings")) {
+                    Text("⚠ " + stringResource(R.string.findings_title) + " · " + stringResource(R.string.findings_active) + ": " + state.activeFindings.size)
                 }
             }
         }
@@ -239,15 +302,17 @@ fun EcgTab(
 @Composable
 private fun LeadsView(state: EcgViewModel.UiState, traces: List<TimedTrace>, modifier: Modifier) {
     val beats = state.beats.takeLast(40).map { it.time }
+    // Phones: fixed heights, as the tab scrolls.
+    val compact = LocalCompact.current
     if (!state.twelveLead) {
         Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Card(Modifier.weight(1.2f).fillMaxWidth()) {
+            Card((if (compact) Modifier.height(260.dp) else Modifier.weight(1.2f)).fillMaxWidth()) {
                 Column(Modifier.padding(12.dp)) {
                     Text(stringResource(R.string.ecg_trace, state.leadNames.firstOrNull().orEmpty()), style = MaterialTheme.typography.titleMedium)
                     TracePlot(traces[0], state.revision, 8.0, Modifier.fillMaxSize().testTag("ecgTrace"), markers = beats)
                 }
             }
-            Card(Modifier.weight(1f).fillMaxWidth()) {
+            Card((if (compact) Modifier.height(200.dp) else Modifier.weight(1f)).fillMaxWidth()) {
                 Column(Modifier.padding(12.dp)) {
                     Text(stringResource(R.string.ecg_tachogram), style = MaterialTheme.typography.titleMedium)
                     Tachogram(state.beats, state.startTime, Modifier.fillMaxSize())
@@ -259,15 +324,21 @@ private fun LeadsView(state: EcgViewModel.UiState, traces: List<TimedTrace>, mod
     var range by rememberSaveable { mutableFloatStateOf(1000f) }
     val std = state.standardLeads.orEmpty()
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        val cell = if (compact) Modifier.height(96.dp) else Modifier.weight(1f)
+        Row(
+            if (compact) Modifier.horizontalScroll(rememberScrollState()) else Modifier,
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
             Text(stringResource(R.string.ecg_scale))
             listOf(500f, 1000f, 2000f, 4000f).forEach { r ->
                 FilterChip(selected = range == r, onClick = { range = r }, label = { Text("±%s mV".format(if (r < 1000) "%.1f".format(r / 1000) else "%.0f".format(r / 1000))) })
             }
-            Text(stringResource(R.string.ecg_grid_note), style = MaterialTheme.typography.bodySmall)
+            if (!compact) Text(stringResource(R.string.ecg_grid_note), style = MaterialTheme.typography.bodySmall)
         }
-        TWELVE_LEAD_GRID.forEach { row ->
-            Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (compact) Text(stringResource(R.string.ecg_grid_note), style = MaterialTheme.typography.bodySmall)
+        (if (compact) TWELVE_LEAD_GRID_NARROW else TWELVE_LEAD_GRID).forEach { row ->
+            Row(cell.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 row.forEach { lead ->
                     val i = std.indexOf(lead)
                     Box(Modifier.weight(1f).fillMaxSize()) {
@@ -281,7 +352,7 @@ private fun LeadsView(state: EcgViewModel.UiState, traces: List<TimedTrace>, mod
                 }
             }
         }
-        Box(Modifier.weight(1f).fillMaxWidth()) {
+        Box((if (compact) Modifier.height(120.dp) else Modifier.weight(1f)).fillMaxWidth()) {
             TracePlot(traces[state.detectionLead], state.revision, ECG_TRACE_SECONDS, Modifier.fillMaxSize().testTag("ecgTrace"), markers = beats, rangeUv = range, paperGrid = true)
             Text(stringResource(R.string.ecg_rhythm_strip, state.leadNames.getOrNull(state.detectionLead).orEmpty()), fontWeight = FontWeight.Bold, modifier = Modifier.padding(4.dp))
         }

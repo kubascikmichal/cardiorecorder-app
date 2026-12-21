@@ -45,6 +45,10 @@ val TWELVE_LEAD_GRID = listOf(
     listOf(Lead.III, Lead.AVF, Lead.V3, Lead.V6),
 )
 
+/** The same leads on a narrow screen: limb leads on the left, chest leads on the right, six rows. */
+val TWELVE_LEAD_GRID_NARROW = listOf(Lead.I, Lead.II, Lead.III, Lead.AVR, Lead.AVL, Lead.AVF)
+    .zip(listOf(Lead.V1, Lead.V2, Lead.V3, Lead.V4, Lead.V5, Lead.V6)) { limb, chest -> listOf(limb, chest) }
+
 /** One finding as a sentence with its numbers. */
 @Composable
 fun findingText(f: Finding, limits: EcgLimits): String {
@@ -161,23 +165,42 @@ fun StTable(m: EcgMeasurements, standard: List<Lead>?, limits: EcgLimits) {
         Text(stringResource(R.string.m_st_title), style = MaterialTheme.typography.titleSmall)
         HorizontalDivider()
         val cols = m.leads.indices.toList()
+        // (text, beyond the limits) of lead [l] at the J point or 60 ms later.
+        fun st(l: Int, atJ: Boolean): Pair<String, Boolean> {
+            val v = if (atJ) m.leads[l].stJ else m.leads[l].st60
+            val lead = standard?.getOrNull(l)
+            val up = if (lead == Lead.V2 || lead == Lead.V3) limits.stElevationV2V3Uv else limits.stElevationUv
+            val warn = atJ && lead != Lead.AVR && (v >= up || v <= -limits.stDepressionUv)
+            return "%.2f".format(if (abs(v) < 5) 0.0 else v / 1000) to warn
+        }
+        @Composable
+        fun value(cell: Pair<String, Boolean>, modifier: Modifier) = Text(
+            cell.first, modifier = modifier, style = MaterialTheme.typography.labelSmall,
+            fontWeight = if (cell.second) FontWeight.Bold else null, color = if (cell.second) Amber else Color.Unspecified,
+        )
+        if (LocalCompact.current) {
+            // Phones: one row per lead, twelve columns do not fit.
+            Row(Modifier.padding(vertical = 2.dp)) {
+                Spacer(Modifier.width(56.dp))
+                listOf("J", "J+60").forEach { Text(it, modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold) }
+            }
+            cols.forEach { l ->
+                Row(Modifier.padding(vertical = 2.dp)) {
+                    Text(m.leads[l].lead, modifier = Modifier.width(56.dp), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
+                    value(st(l, true), Modifier.weight(1f))
+                    value(st(l, false), Modifier.weight(1f))
+                }
+            }
+            return@Column
+        }
         Row(Modifier.padding(vertical = 2.dp)) {
             Spacer(Modifier.width(44.dp))
             cols.forEach { Text(m.leads[it].lead, modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold) }
         }
-        listOf("J" to { l: Int -> m.leads[l].stJ }, "J+60" to { l: Int -> m.leads[l].st60 }).forEach { (name, value) ->
+        listOf("J" to true, "J+60" to false).forEach { (name, atJ) ->
             Row(Modifier.padding(vertical = 2.dp)) {
                 Text(name, modifier = Modifier.width(44.dp), style = MaterialTheme.typography.labelSmall)
-                cols.forEach { l ->
-                    val v = value(l)
-                    val lead = standard?.getOrNull(l)
-                    val up = if (lead == Lead.V2 || lead == Lead.V3) limits.stElevationV2V3Uv else limits.stElevationUv
-                    val warn = name == "J" && lead != Lead.AVR && (v >= up || v <= -limits.stDepressionUv)
-                    Text(
-                        "%.2f".format(if (abs(v) < 5) 0.0 else v / 1000), modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelSmall,
-                        fontWeight = if (warn) FontWeight.Bold else null, color = if (warn) Amber else Color.Unspecified,
-                    )
-                }
+                cols.forEach { l -> value(st(l, atJ), Modifier.weight(1f)) }
             }
         }
     }

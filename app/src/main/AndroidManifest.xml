@@ -35,11 +35,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CardioRecorder">
 
-        <!-- configChanges: language and dark-mode switches update the Compose UI in place; recreating
-             the activity would interrupt what is on screen (live signals, calibration). -->
+        <!-- configChanges: language and dark-mode switches, turning a phone and resizing the window
+             update the Compose UI in place; recreating the activity would interrupt what is on
+             screen (live signals, calibration). -->
         <activity
             android:name=".MainActivity"
-            android:configChanges="locale|layoutDirection|uiMode"
+            android:configChanges="locale|layoutDirection|uiMode|orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
