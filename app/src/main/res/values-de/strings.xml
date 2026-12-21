@@ -22,7 +22,7 @@
     <string name="licences">Lizenzen</string>
     <string name="close">Schließen</string>
     <string name="signal_stopped">Signal gestoppt: %1$s</string>
-    <string name="no_streams">Keine Geräte gefunden. Schalten Sie das Headset ein, halten Sie es nahe am Tablet und suchen Sie erneut.</string>
+    <string name="no_streams">Keine Geräte gefunden. Schalten Sie das Headset ein, halten Sie es nahe am Smartphone oder Tablet und suchen Sie erneut.</string>
     <string name="tab_devices">Geräte</string>
     <string name="impedance">Impedanz</string>
     <string name="impedance_check">Prüfen</string>
@@ -40,7 +40,7 @@
     <string name="settings_open">Einstellungen</string>
     <string name="settings_title">Persönliche Einstellungen</string>
     <string name="settings_language">Bevorzugte Sprache</string>
-    <string name="settings_language_system">Wie das Tablet</string>
+    <string name="settings_language_system">Wie das System</string>
     <string name="settings_theme">Design</string>
     <string name="theme_system">Automatisch</string>
     <string name="theme_light">Hell</string>
@@ -83,7 +83,7 @@
     <string name="rec_label">Bezeichnung (optional)</string>
     <string name="rec_label_hint">Einen Code verwenden, nicht den Namen des Patienten.</string>
     <string name="rec_note">Notiz (optional)</string>
-    <string name="rec_what">Das live angezeigte EKG wird mit Ereignismarkern in eine XDF-Datei auf diesem Tablet aufgenommen. Die Aufnahme läuft auch bei ausgeschaltetem Bildschirm weiter.</string>
+    <string name="rec_what">Das live angezeigte EKG wird mit Ereignismarkern in eine XDF-Datei auf diesem Gerät aufgenommen. Die Aufnahme läuft auch bei ausgeschaltetem Bildschirm weiter.</string>
     <string name="rec_channel">Aufnahme</string>
     <string name="rec_notification_title">CardioRecorder nimmt auf</string>
     <string name="rec_notification_text">Tippen zum Öffnen. Aufnahme in der App beenden.</string>
@@ -93,16 +93,16 @@
         <item quantity="other">schreibt %1$d Datenströme</item>
     </plurals>
     <string name="tab_recordings">Aufnahmen</string>
-    <string name="recs_title">Aufnahmen auf diesem Tablet</string>
+    <string name="recs_title">Aufnahmen auf diesem Gerät</string>
     <string name="recs_empty">Noch keine Aufnahmen. Während einer Live-Ansicht oben auf ● Aufnehmen tippen.</string>
     <string name="recs_pick">Links eine Aufnahme auswählen.</string>
     <string name="recs_status_recording">wird gerade aufgenommen</string>
     <string name="recs_status_interrupted">unterbrochen</string>
-    <string name="recs_interrupted_note">Diese Aufnahme wurde unterbrochen (App geschlossen oder Tablet aus). Die Daten bis zur Unterbrechung bleiben erhalten.</string>
+    <string name="recs_interrupted_note">Diese Aufnahme wurde unterbrochen (App geschlossen oder Gerät aus). Die Daten bis zur Unterbrechung bleiben erhalten.</string>
     <string name="recs_share">Teilen</string>
     <string name="recs_delete">Löschen</string>
     <string name="recs_delete_title">Aufnahme löschen?</string>
-    <string name="recs_delete_text">%1$s wird von diesem Tablet gelöscht. Das kann nicht rückgängig gemacht werden.</string>
+    <string name="recs_delete_text">%1$s wird von diesem Gerät gelöscht. Das kann nicht rückgängig gemacht werden.</string>
     <string name="recs_no_data">Die Aufnahme enthält keine Signaldaten (nur Marker).</string>
     <string name="recs_view_signal">Signal</string>
     <string name="recs_view_analysis">Analyse</string>

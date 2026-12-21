@@ -22,7 +22,7 @@
     <string name="licences">Licencie</string>
     <string name="close">Zavrieť</string>
     <string name="signal_stopped">Signál sa zastavil: %1$s</string>
-    <string name="no_streams">Nenašli sa žiadne zariadenia. Zapnite headset, držte ho pri tablete a hľadajte znova.</string>
+    <string name="no_streams">Nenašli sa žiadne zariadenia. Zapnite headset, držte ho pri telefóne alebo tablete a hľadajte znova.</string>
     <string name="tab_devices">Zariadenia</string>
     <string name="impedance">Impedancia</string>
     <string name="impedance_check">Skontrolovať</string>
@@ -40,7 +40,7 @@
     <string name="settings_open">Nastavenia</string>
     <string name="settings_title">Osobné nastavenia</string>
     <string name="settings_language">Preferovaný jazyk</string>
-    <string name="settings_language_system">Ako na tablete</string>
+    <string name="settings_language_system">Ako v systéme</string>
     <string name="settings_theme">Motív</string>
     <string name="theme_system">Automaticky</string>
     <string name="theme_light">Svetlý</string>
@@ -83,7 +83,7 @@
     <string name="rec_label">Označenie (nepovinné)</string>
     <string name="rec_label_hint">Použite kód, nie meno pacienta.</string>
     <string name="rec_note">Poznámka (nepovinné)</string>
-    <string name="rec_what">EKG zobrazované naživo sa spolu so značkami udalostí nahrá do XDF súboru v tomto tablete. Pokračuje aj pri vypnutej obrazovke.</string>
+    <string name="rec_what">EKG zobrazované naživo sa spolu so značkami udalostí nahrá do XDF súboru v tomto zariadení. Pokračuje aj pri vypnutej obrazovke.</string>
     <string name="rec_channel">Nahrávanie</string>
     <string name="rec_notification_title">CardioRecorder nahráva</string>
     <string name="rec_notification_text">Ťuknutím otvoríte. Nahrávanie zastavte v aplikácii.</string>
@@ -95,16 +95,16 @@
         <item quantity="other">zapisuje %1$d tokov</item>
     </plurals>
     <string name="tab_recordings">Nahrávky</string>
-    <string name="recs_title">Nahrávky v tomto tablete</string>
+    <string name="recs_title">Nahrávky v tomto zariadení</string>
     <string name="recs_empty">Zatiaľ žiadne nahrávky. Počas živého zobrazenia stlačte hore ● Nahrávať.</string>
     <string name="recs_pick">Vyberte nahrávku vľavo.</string>
     <string name="recs_status_recording">práve sa nahráva</string>
     <string name="recs_status_interrupted">prerušená</string>
-    <string name="recs_interrupted_note">Toto nahrávanie bolo prerušené (aplikácia zatvorená alebo tablet vypnutý). Údaje do prerušenia sú zachované.</string>
+    <string name="recs_interrupted_note">Toto nahrávanie bolo prerušené (aplikácia zatvorená alebo zariadenie vypnuté). Údaje do prerušenia sú zachované.</string>
     <string name="recs_share">Zdieľať</string>
     <string name="recs_delete">Vymazať</string>
     <string name="recs_delete_title">Vymazať nahrávku?</string>
-    <string name="recs_delete_text">%1$s sa z tohto tabletu vymaže. Nedá sa to vrátiť späť.</string>
+    <string name="recs_delete_text">%1$s sa z tohto zariadenia vymaže. Nedá sa to vrátiť späť.</string>
     <string name="recs_no_data">Nahrávka neobsahuje žiadne signály (len značky).</string>
     <string name="recs_view_signal">Signál</string>
     <string name="recs_view_analysis">Analýza</string>

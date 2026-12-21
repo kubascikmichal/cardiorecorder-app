@@ -22,7 +22,7 @@
     <string name="licences">Licencias</string>
     <string name="close">Cerrar</string>
     <string name="signal_stopped">Señal detenida: %1$s</string>
-    <string name="no_streams">No se encontraron dispositivos. Encienda el casco, manténgalo cerca de la tableta y busque de nuevo.</string>
+    <string name="no_streams">No se encontraron dispositivos. Encienda el casco, manténgalo cerca del teléfono o la tableta y busque de nuevo.</string>
     <string name="tab_devices">Dispositivos</string>
     <string name="impedance">Impedancia</string>
     <string name="impedance_check">Comprobar</string>
@@ -40,7 +40,7 @@
     <string name="settings_open">Ajustes</string>
     <string name="settings_title">Ajustes personales</string>
     <string name="settings_language">Idioma preferido</string>
-    <string name="settings_language_system">Igual que la tableta</string>
+    <string name="settings_language_system">Igual que el sistema</string>
     <string name="settings_theme">Tema</string>
     <string name="theme_system">Automático</string>
     <string name="theme_light">Claro</string>
@@ -83,7 +83,7 @@
     <string name="rec_label">Etiqueta (opcional)</string>
     <string name="rec_label_hint">Use un código, no el nombre del paciente.</string>
     <string name="rec_note">Nota (opcional)</string>
-    <string name="rec_what">El ECG que se muestra en vivo se graba, con marcas de eventos, en un archivo XDF en esta tableta. Continúa con la pantalla apagada.</string>
+    <string name="rec_what">El ECG que se muestra en vivo se graba, con marcas de eventos, en un archivo XDF en este dispositivo. Continúa con la pantalla apagada.</string>
     <string name="rec_channel">Grabación</string>
     <string name="rec_notification_title">CardioRecorder está grabando</string>
     <string name="rec_notification_text">Toque para abrir. Detenga la grabación en la app.</string>
@@ -94,16 +94,16 @@
         <item quantity="other">grabando %1$d flujos</item>
     </plurals>
     <string name="tab_recordings">Grabaciones</string>
-    <string name="recs_title">Grabaciones en esta tableta</string>
+    <string name="recs_title">Grabaciones en este dispositivo</string>
     <string name="recs_empty">Aún no hay grabaciones. Pulse ● Grabar arriba mientras una vista en vivo esté activa.</string>
     <string name="recs_pick">Elija una grabación a la izquierda.</string>
     <string name="recs_status_recording">grabando ahora</string>
     <string name="recs_status_interrupted">interrumpida</string>
-    <string name="recs_interrupted_note">Esta grabación se interrumpió (app cerrada o tableta apagada). Se conservan los datos hasta la interrupción.</string>
+    <string name="recs_interrupted_note">Esta grabación se interrumpió (app cerrada o dispositivo apagado). Se conservan los datos hasta la interrupción.</string>
     <string name="recs_share">Compartir</string>
     <string name="recs_delete">Eliminar</string>
     <string name="recs_delete_title">¿Eliminar la grabación?</string>
-    <string name="recs_delete_text">%1$s se eliminará de esta tableta. No se puede deshacer.</string>
+    <string name="recs_delete_text">%1$s se eliminará de este dispositivo. No se puede deshacer.</string>
     <string name="recs_no_data">La grabación no contiene señales (solo marcas).</string>
     <string name="recs_view_signal">Señal</string>
     <string name="recs_view_analysis">Análisis</string>

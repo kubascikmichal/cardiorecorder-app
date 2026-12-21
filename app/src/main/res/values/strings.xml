@@ -22,7 +22,7 @@
     <string name="licences">Licences</string>
     <string name="close">Close</string>
     <string name="signal_stopped">Signal stopped: %1$s</string>
-    <string name="no_streams">No devices found. Switch the headset on, keep it near the tablet and search again.</string>
+    <string name="no_streams">No devices found. Switch the headset on, keep it near the phone or tablet and search again.</string>
     <string name="tab_devices">Devices</string>
     <string name="impedance">Impedance</string>
     <string name="impedance_check">Check</string>
@@ -40,7 +40,7 @@
     <string name="settings_open">Settings</string>
     <string name="settings_title">Personal settings</string>
     <string name="settings_language">Preferred language</string>
-    <string name="settings_language_system">Same as the tablet</string>
+    <string name="settings_language_system">Same as the system</string>
     <string name="settings_theme">Theme</string>
     <string name="theme_system">Automatic</string>
     <string name="theme_light">Light</string>
@@ -83,7 +83,7 @@
     <string name="rec_label">Label (optional)</string>
     <string name="rec_label_hint">Use a code, not the patient\'s name.</string>
     <string name="rec_note">Note (optional)</string>
-    <string name="rec_what">The ECG shown live is recorded, with event markers, into an XDF file on this tablet. It continues with the screen off.</string>
+    <string name="rec_what">The ECG shown live is recorded, with event markers, into an XDF file on this device. It continues with the screen off.</string>
     <string name="rec_channel">Recording</string>
     <string name="rec_notification_title">CardioRecorder is recording</string>
     <string name="rec_notification_text">Tap to open. Stop the recording in the app.</string>
@@ -93,16 +93,16 @@
         <item quantity="other">writing %1$d streams</item>
     </plurals>
     <string name="tab_recordings">Recordings</string>
-    <string name="recs_title">Recordings on this tablet</string>
+    <string name="recs_title">Recordings on this device</string>
     <string name="recs_empty">No recordings yet. Press ● Record at the top while a live view is running.</string>
     <string name="recs_pick">Pick a recording on the left.</string>
     <string name="recs_status_recording">recording now</string>
     <string name="recs_status_interrupted">interrupted</string>
-    <string name="recs_interrupted_note">This recording was interrupted (app closed or tablet off). Data up to the interruption is kept.</string>
+    <string name="recs_interrupted_note">This recording was interrupted (app closed or device off). Data up to the interruption is kept.</string>
     <string name="recs_share">Share</string>
     <string name="recs_delete">Delete</string>
     <string name="recs_delete_title">Delete recording?</string>
-    <string name="recs_delete_text">%1$s will be deleted from this tablet. This cannot be undone.</string>
+    <string name="recs_delete_text">%1$s will be deleted from this device. This cannot be undone.</string>
     <string name="recs_no_data">The recording contains no signal data (only markers).</string>
     <string name="recs_view_signal">Signal</string>
     <string name="recs_view_analysis">Analysis</string>
