@@ -1,0 +1,100 @@
+[project]
+name = "cardiorecorder"
+version = "0.1.0"
+description = "Measures and records ECG with BrainAccess headsets over Bluetooth. Informative only; not a medical device."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "Michal Kubascik" }]
+dependencies = [
+    "PySide6>=6.8",
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "pyqtgraph>=0.13.7",
+    "pyzmq>=26",
+    "msgpack>=1.1",
+    "pydantic>=2.9",
+    "brainaccess>=4.0,<5",
+]
+
+[project.scripts]
+cardiorecorder = "cardiorecorder.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-qt>=4.4",
+    "mypy>=1.13",
+    "ruff>=0.7",
+    "import-linter>=2.1",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cardiorecorder"]
+artifacts = ["*.qm"]
+
+[tool.uv]
+default-groups = ["dev"]
+# The BrainAccess SDK needs these two only for its `utils.acquisition`, which this app doesn't use.
+override-dependencies = [
+    "mne ; sys_platform == 'never'",
+    "matplotlib ; sys_platform == 'never'",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "BLE", "A", "C4", "SIM", "RUF", "PL", "PT"]
+# PLC0415: heavy dependencies are imported lazily per process role on purpose.
+ignore = ["PLR0913", "PLR2004", "PLC0415"]
+# Real minus, dash, multiplication sign and apostrophe in texts and lead names.
+allowed-confusables = ["−", "–", "×", "’"]
+
+[tool.ruff.lint.per-file-ignores]
+# Qt names its overridable methods in camelCase.
+"src/cardiorecorder/presentation/**" = ["N802"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = ["src"]
+packages = ["cardiorecorder"]
+warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = ["pyqtgraph.*", "msgpack.*", "zmq.*", "scipy.*", "brainaccess.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["gui: needs a Qt platform (offscreen by default)"]
+
+[tool.importlinter]
+root_packages = ["cardiorecorder"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Layers"
+type = "layers"
+layers = [
+    "cardiorecorder.processes",
+    "cardiorecorder.presentation | cardiorecorder.infrastructure",
+    "cardiorecorder.application",
+    "cardiorecorder.processing",
+    "cardiorecorder.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "Screens never touch I/O libraries directly"
+type = "forbidden"
+source_modules = ["cardiorecorder.presentation"]
+forbidden_modules = ["zmq", "brainaccess"]
+allow_indirect_imports = true

@@ -1,6 +1,11 @@
 # CardioRecorder
 
-Android tablet app that measures and records ECG with a BrainAccess headset (for example the EXG8). Kotlin and Jetpack Compose, in English, Slovak, German and Spanish.
+Measures and records ECG with a BrainAccess headset (for example the EXG8), connected over Bluetooth. In English, Slovak, German and Spanish.
+
+- **Tablet app** for Android, in Kotlin and Jetpack Compose: this page.
+- **Desktop app** for Linux and Windows, in Python: [desktop/README.md](desktop/README.md).
+
+Both write the same recordings.
 
 > **Informative only.** CardioRecorder is not a medical device and must not be used for diagnosis or treatment decisions. The methods have been tested with synthetic signals only, not yet on people. All limits are placeholders to be agreed with clinicians.
 
@@ -51,6 +56,7 @@ Put `storeFile`, `storePassword`, `keyAlias` and `keyPassword` in `keystore.prop
 
 | Path | Content |
 |---|---|
+| `desktop/` | The desktop app |
 | `core/` | Pure Kotlin: filters, beat detection, leads, measurements, findings, recording, analysis |
 | `app/src/main/.../infrastructure` | Bluetooth, storage and the recording service |
 | `app/src/main/.../presentation` | Screens and view models |
@@ -60,4 +66,4 @@ The ECG code started as a copy of the one in NeuroRehab. The two are now separat
 
 ## Licence
 
-CardioRecorder is released under the [MIT licence](LICENSE). The BrainAccess SDK isn't part of this repository and has its own licence from Neurotechnology.
+CardioRecorder is released under the [MIT licence](LICENSE). The BrainAccess SDKs aren't part of this repository and have their own licence from Neurotechnology.
