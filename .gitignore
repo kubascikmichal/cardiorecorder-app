@@ -1,0 +1,15 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+# Vendor SDK: licence allows distribution only inside the app: kept local; CI builds without it.
+app/libs/*.aar
+app/libs/*.jar
+app/libs/BrainAccessKit-*/
+# Signing keys never go into git.
+*.jks
+*.keystore
+keystore.properties

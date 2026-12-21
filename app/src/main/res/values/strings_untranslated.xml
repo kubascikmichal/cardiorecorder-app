@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CardioRecorder</string>
+    <!-- Native names, shown in the language selector regardless of the current language. -->
+    <string name="lang_en" translatable="false">English</string>
+    <string name="lang_sk" translatable="false">Slovenčina</string>
+    <string name="lang_de" translatable="false">Deutsch</string>
+    <string name="lang_es" translatable="false">Español</string>
+    <string name="runtime_info" translatable="false">CardioRecorder %1$s · Android %2$s (API %3$d) · %4$s · BrainAccess SDK: %5$s</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AppCompat parent so AppCompatDelegate can switch languages; Compose draws the real UI. -->
+    <style name="Theme.CardioRecorder" parent="Theme.AppCompat.DayNight.NoActionBar" />
+</resources>
